@@ -1,6 +1,10 @@
 <p align="center">
-  <img src="docs/images/social-preview.png" alt="FigMend: check and fix scientific figures, fast" width="820">
+  <img src="docs/images/speed-concept-art.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="820">
 </p>
+
+<h1 align="center">FigMend</h1>
+
+<p align="center"><strong>Check and fix scientific figures, fast.</strong></p>
 
 <p align="center">
   <img src="docs/images/before-after-hero.png" alt="A figure before FigMend (thick red and light-green lines) and after (thinner, colorblind-safe purple and teal lines, with DPI, fonts, colorblind-safe and line-width checks passed)" width="820">
