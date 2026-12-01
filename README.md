@@ -2,6 +2,10 @@
   <img src="docs/images/speed-concept-art.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="820">
 </p>
 
+<p align="center">
+  <img src="docs/images/logo-512.png" alt="FigMend logo" width="120">
+</p>
+
 <h1 align="center">FigMend</h1>
 
 <p align="center"><strong>Check and fix scientific figures, fast.</strong></p>
