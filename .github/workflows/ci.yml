@@ -52,6 +52,16 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      # `fix-submission` refuses to export without a genuine Arial or Helvetica;
+      # macOS and Windows runners ship them, Ubuntu needs the Microsoft core fonts.
+      - name: Install genuine core fonts (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accept-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q ttf-mscorefonts-installer
+          fc-list | grep -i arial
+
       - name: Run full workspace unit & integration tests
         run: cargo test --workspace
 

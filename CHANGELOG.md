@@ -31,7 +31,8 @@ First public release.
   a render-similarity check (`--min-ssim`, default 0.98), with optional
   vector PDF output.
 - Panel style templates for re-exporting plots at 100% scale (Matplotlib
-  `.mplstyle`, `ggplot2` `theme_figmend()`).
+  `.mplstyle`, `ggplot2` `theme_figmend()`, and an experimental GraphPad Prism
+  spec that still needs testing by users).
 - Journal profiles: `nature`, `science`, `cell_press`, `elsevier`, `jci`
   (checked against publisher guidelines, November 2026), `pnas` and
   `cancer_research` (from third-party summaries, flagged as such), and a
