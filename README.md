@@ -2,55 +2,40 @@
   <img src="docs/images/speed-concept-art.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="820">
 </p>
 
-<h1 align="center">FigMend</h1>
+<h1 align="center">
+  <img src="docs/images/logo-512.png" alt="FigMend icon: three glass bars joined by a stitched line" width="120"><br>
+  FigMend
+</h1>
+
+<p align="center"><strong>Check and fix scientific figures for journal submission, fast.</strong><br>
+Adobe Illustrator (<code>.ai</code>), PDF and AI-generated SVG figures · one Rust binary · version 1.0.0</p>
+
+> [!IMPORTANT]
+> **FigMend 1.0.0 has only been tested on Windows** (with Illustrator 31 and VectorCraft 0.24.1, on eight real multi-panel figures). The macOS and Linux builds compile and pass the automated tests in CI, but they have not been tried on real figures, and the Illustrator connection on macOS has never been run. Please report problems on other systems as [issues](https://github.com/ziwenzhu/FigMend/issues).
+
+FigMend checks Adobe Illustrator (`.ai`) and PDF figures against journal specifications: text that prints too small after a figure is reduced to column width, hairline strokes, stretched plots, legacy `Symbol`-font units (`10 mM` vs `10 μM`), Type 3 fonts, low-resolution images and colours that are hard to tell apart with a colour-vision deficiency. It fixes what it safely can on a copy, through **Adobe Illustrator**, through **VectorCraft** (no Adobe licence needed), or with its own PDF engine, and never writes over the original.
 
 <p align="center">
   <img src="docs/images/before-after-hero.png" alt="A figure before FigMend (thick red and light-green lines) and after (thinner, colorblind-safe purple and teal lines, with DPI, fonts, colorblind-safe and line-width checks passed)" width="820">
 </p>
 
-**Pure-Rust journal compliance, closed-loop panel layout, live-text AI-SVG cleanup, and submission finishing for scientific figures (`.ai`, `.pdf`, `.svg`).**
+## Contents
 
-FigMend checks Adobe Illustrator (`.ai`) and PDF figures against journal specifications: text that prints too small after a figure is reduced to column width, hairline strokes, stretched plots, legacy `Symbol`-font units (`10 mM` vs `10 μM`), Type 3 fonts, low-resolution images and colours that are hard to tell apart with a colour-vision deficiency. It fixes what it safely can on a copy, through **Adobe Illustrator**, through **VectorCraft** (no Adobe licence needed), or with its own PDF engine, and never writes over the original.
-
-**Version 1.0.0.** Developed and tested on Windows.
-
----
-
-## What Works and Known Limits
-
-Tested on eight real multi-panel Illustrator figures on Windows (Illustrator 31, VectorCraft 0.24.1). The automated tests pass in a fresh clone; see [Testing](#testing).
-
-| Feature                                                                                                                                                                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Known limits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Check** (`figmend check`, `check_compliance`)                                                                                                                                      | Reads `.pdf` and PDF-compatible `.ai`. Text stored glyph by glyph is rebuilt into lines, sizes are judged at the size the figure prints at, and repeated findings are grouped. Each finding says whether its limit comes from the journal, an unverified summary or a FigMend default; a limit the journal only recommends gives a warning, not a failure. Checking a folder also lists figures whose font, text size or panel labels differ from the rest. 0.2–2.2 s per figure. | An `.ai` saved without PDF compatibility needs Illustrator. The warnings about label alignment, plot-area alignment and grey fills are heuristics and can raise false alarms.                                                                                                                                                                                                                                                                                                                                                  |
-| **Fix with Adobe Illustrator** (`ai_attach`, `fix_compliance`, `apply_ops`, `apply_plan`, `normalize_panel`, `place_panel`, `replace_panel`, `ai_place_svg`, `export`) | Edits the open document in one batch and keeps a write-once `<stem>.figmend-orig.ai` backup. On a real figure `fix_compliance` reduced 42 failures to 3.                                                                                                                                                                                                                                                                                                                           | Tested with Illustrator 31 on Windows only. `undo` reverses stroke, colour and document-setting changes; for a batch that changed text or sizes use Edit > Undo. PDF, EPS, AI and SVG export need the document saved first. Fixes follow the journal profile across an artboard; there is no tool to recolour or re-stroke a single panel.                                                                                                                                                                                                                                                                                                    |
-| **Fix with VectorCraft** (`figmend fix-submission --engine vectorcraft`)                                                                                                               | Runs the fixes in an installed [VectorCraft](https://github.com/storytold/vectorcraft), headless, on a temporary copy; no Adobe licence needed. It edits whole text objects, so it fixes far more than FigMend's own PDF engine: on seven of eight real figures it left 3 to 32 failures where the PDF engine left 8 to 219.                                                                                                                                                            | **VectorCraft is itself still in testing (alpha), so there can be errors: always compare its output with your original.** Each run saves VectorCraft's unmodified reading (`<stem>.vectorcraft-import.pdf`) and a marked-up picture of where it differs from the original, and is refused if the colour values of an embedded image change. Opt-in and CLI only. One of the eight figures came out worse than with the PDF engine. Not available: adding panel labels, colour remapping, figures with several artboards. |
-| **Fix with FigMend's own PDF engine** (`figmend fix-submission`, `fix_for_submission`; the default without Illustrator)                                                              | Writes a fixed PDF, an LZW TIFF and a provenance file from a copy. Never writes over its input, refuses to rewrite a page it cannot fully parse, and exits 1 while failures remain.                                                                                                                                                                                                                                                                                                    | Cannot fix text the PDF stores in separate pieces, cannot embed missing fonts, and keeps the left edge of text it resizes (centred titles need re-centring). Only the input file itself is protected: give `-o` a separate output folder. Colour remapping is opt-in (`--remap-colors`).                                                                                                                                                                                                                                                                                                                    |
-| **Finish and verify** (`finish`, `verify`)                                                                                                                                           | `finish` turns an exported PDF into TIFF or PNG with a provenance file. `verify` measures a finished PDF, TIFF, PNG or JPEG (stored resolution, printed size, colour, format, file size) and exits 1 on a failure.                                                                                                                                                                                                                                                                 | `verify` is CLI only. When Ghostscript is installed the PDF is passed through it to embed fonts; without it, missing fonts stay missing.                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Look at a figure** (`snapshot`, `info`, `render_preview`, `diff`)                                                                                                              | Renders a PNG, optionally with findings marked or as seen with a colour-vision deficiency or in greyscale; lists panels, labels, text and images; compares two versions.                                                                                                                                                                                                                                                                                                               | `snapshot` and `info` are CLI only. Previews are drawn by FigMend's own renderer, not Illustrator's: on one real figure it drew overlapping legend text that Illustrator shows cleanly. Use them to find your way around, not as proof of how the figure prints.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| **Clean an AI-generated SVG** (`cleanup-svg`)                                                                                                                                          | Repairs and simplifies the SVG while keeping text as text. Output is refused when the before/after render similarity falls below `--min-ssim` (default 0.98).                                                                                                                                                                                                                                                                                                                        | For an SVG that uses CSS in `<style>`, `<use>` or `<foreignObject>`, only the minus-sign fix and path simplification are applied. Keep the original.                                                                                                                                                                                                                                                                                                                                                                       |
-| **Journal profiles** (7 journals and a `custom` template)                                                                                                                              | `nature`, `elsevier`, `jci`, `science` and `cell_press` were checked against the publishers' figure guidelines in November 2026. Each YAML file marks which values the publisher states and which are FigMend defaults.                                                                                                                                                                                                                                                      | `pnas` and `cancer_research` come from third-party summaries, not the publishers' pages; every check on them says so. Always confirm against the journal's current guidelines before submitting.                                                                                                                                                                                                                                                                                                                             |
-| **Provenance** (`<stem>.provenance.json`)                                                                                                                                              | Records pixel hashes of embedded images and whether each was found unchanged in the exported PDF.                                                                                                                                                                                                                                                                                                                                                                                      | Raster-only and Illustrator exports cannot be read back and are recorded as not checked.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Not supported**                                                                                                                                                                        | CMYK and PDF/X output.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Every built-in journal asks for RGB. CMYK in a figure is reported, and a request for CMYK output is refused; export CMYK from Illustrator if a journal needs it.                                                                                                                                                                                                                                                                                                                                                                 |
-
-macOS and Linux have not been tested.
-
----
-
-## Highlights
-
-- **Pure Rust, no C/C++ libraries (one 18 MiB binary on Windows)**: Built on `hayro` + `lopdf` + `ttf-parser` (PDF/`.ai` inspection, rendering & TrueType `/Type0` stamping), `tiff` (compact LZW `Predictor=2` RGB exports), `kurbo` + `roxmltree` + `resvg` (live-text SVG cleanup & native `--pdf-out` vector PDF synthesis), and `palette` (Machado 2009 colour-vision simulation + CIEDE2000).
-- **Works With or Without Adobe Illustrator**:
-  - **Without Illustrator (`figmend-pdf`, or VectorCraft through `figmend-vc`)**: Parallel folder checks (`rayon`; 0.2–2.2 s per real multi-panel figure), fixes through an installed VectorCraft (`--engine vectorcraft`, opt-in) or FigMend's own PDF engine, semantic + visual figure diffs, supersampled `800 px` previews with numbered `#1..#N` callout badges, `.figmend-plan.json` fix plans, and pure-Rust TrueType `/Type0` (`CIDFontType2` + `/FontFile2` + `/ToUnicode`) stamped PDF / LZW-TIFF submission exports (`AddPanelLabels`, `U+2212` minus signs, `Symbol` `'10 mM' → '10 μM'` transcoding) that never mutate master `.ai` files.
-  - **Live Illustrator (`figmend-ai`)**: 3-call edit cycle (`ai_attach` → Rust plan → single `bridge.jsx` preflighted batch) over native in-process Windows STA COM (macOS AppleEvents is implemented but untested), backed by write-once `<stem>.figmend-orig.ai` backups and deterministic `undo`.
-- **Closed-Loop Panel Replacement (Option A) & In-Place Normalization (Option B)**: Emits exact 100%-scale Matplotlib `.mplstyle` and R `ggplot2` `theme_figmend()` slot themes so coding agents re-export scaled plots cleanly and call `replace_panel` while preserving Illustrator-added significance stars and brackets.
-- **Cryptographic Research Integrity (`provenance.json`)**: Tracks raw `blake3` pixel digests for every placed/embedded micrograph, gel, or blot across edits and exports; never traces or recolors `DataImage` rasters.
+- [Quickstart](#quickstart)
+- [What works and known limits](#what-works-and-known-limits)
+- [Journal profiles](#journal-profiles)
+- [Using FigMend](#using-figmend): [command line](#command-line), [MCP server](#mcp-server-figmend-mcp), [agent skill](#agent-skill-skillmd), [GitHub Action](#github-action)
+- [Workflows](#workflows)
+- [How it is built](#how-it-is-built)
+- [Documentation](#documentation), [Testing](#testing), [License](#license)
 
 ---
 
 ## Quickstart
 
-### Install from Source (Rust 1.95+)
+### 1. Install
+
+Download the build for your system from [Releases](https://github.com/ziwenzhu/FigMend/releases) (Windows is the tested one), or build from source with Rust 1.95+:
 
 ```bash
 cargo install --git https://github.com/ziwenzhu/FigMend figmend-cli --locked
@@ -70,87 +55,63 @@ Everything else is optional:
 | [VectorCraft](https://github.com/storytold/vectorcraft) | `fix-submission --engine vectorcraft` | `vectorcraft-cli` on `PATH`, the path in `FIGMEND_VC_CLI`, or the Windows installer's folder |
 | Ghostscript | Embedding fonts in finished PDFs | `gs` / `gswin64c.exe` on `PATH` |
 
----
-
-## MCP Server Setup (`figmend mcp`)
-
-`figmend mcp` speaks MCP (`2024-11-05` / `2025-03-26` / `2025-06-18`, including `structuredContent` on `CallToolResult`) over `stdio` with zero stray stdout logging (`#![deny(clippy::print_stdout)]`).
-
-By default, `--tools-mode auto` (`FIGMEND_TOOLS_MODE=auto|headless|all`) probes Illustrator reachability once at startup: on a machine without Illustrator it advertises only the **17 headless-capable tools** (cutting `tools/list` schema token overhead by ~45%), while on workstations with Illustrator running (or `--tools-mode all`) it advertises **all 29 tools**.
-
-### Claude Code
+### 2. Check a figure
 
 ```bash
-claude mcp add figmend -- figmend mcp
+figmend check figures/Fig1.ai --profile nature --column double
 ```
 
-Or add to `.mcp.json` at the root of your manuscript repository:
-
-```json
-{
-  "mcpServers": {
-    "figmend": {
-      "command": "figmend",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-### Claude Desktop (`claude_desktop_config.json`)
-
-```json
-{
-  "mcpServers": {
-    "figmend": {
-      "command": "figmend",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-### MCP Resources & Core Tools
-
-- **Resources (zero token overhead until read)**:
-  - `figmend://profiles` — Built-in and custom journal profiles, supported `variants`, and >365-day verification staleness flags.
-  - `figmend://profiles/{id}` — Full resolved YAML/JSON ruleset (`nature`, `science`, `cell_press`, `pnas`, `elsevier`, `jci`, `cancer_research`, `custom`).
-- **Headless-Capable Tools (17 tools — always available in `auto` / `headless` / `all`)**:
-  `open_figure`, `close_figure`, `check_compliance`, `batch_check`, `diff_figures`, `render_preview` (`overlay = "none" | "findings" | "panels" | "diff"`), `get_profile`, `doctor`, `fix_for_submission`, `finish_output`, `save_fix_plan`, `save_draft`, `panel_inspect` (emits `.mplstyle` / `ggplot2` / `Prism` specs on both headless and Illustrator handles), `cleanup_svg` (including `pdf_out`), `classify_rasters`, `confirm_class`, `trace_image` (unconditionally refuses `DataImage` micrographs/blots).
-- **Live-Illustrator-Only Tools (12 tools — exposed when Illustrator is reachable or `--tools-mode all`)**:
-  `ai_attach`, `fix_compliance`, `apply_ops`, `apply_plan`, `ai_refresh`, `undo`, `export`, `create_layout`, `place_panel`, `replace_panel`, `normalize_panel`, `ai_place_svg`.
-
----
-
-## AI Agent Skill (`SKILL.md`)
-
-FigMend ships a cross-agent [Agent Skills](https://agentskills.io) package so **Antigravity**, **Claude Code**, **Claude Desktop**, **OpenAI Codex**, **Cursor**, **Gemini CLI**, **Windsurf**, and **OpenCode** know exact minimal-turn MCP/CLI playbooks, Option A vs. Option B panel rules, and non-negotiable research-integrity guardrails:
-
-- **[`SKILL.md`](SKILL.md)** — Universal root Agent Skill operational runbook (MCP + CLI mode detection, 6 core playbooks, safety guardrails).
-- **[`.agents/skills/figmend/`](.agents/skills/figmend/)** — Workspace auto-discovery package for **Antigravity**, **OpenAI Codex**, **Gemini CLI**, and **OpenCode**, plus progressive-disclosure references:
-  - [`references/mcp-tools-and-cli.md`](.agents/skills/figmend/references/mcp-tools-and-cli.md) — All 2 `figmend://profiles` Resources, 29 MCP tools, and 16 CLI subcommands.
-  - [`references/journal-profiles.md`](.agents/skills/figmend/references/journal-profiles.md) — All 8 built-in profiles, their named variants, 29 `RuleId`s, and custom `extends:` YAML authoring.
-  - [`references/agent-setup.md`](.agents/skills/figmend/references/agent-setup.md) — Copy-paste MCP + Skill configs for every major AI coding and desktop agent.
-- **[`.claude/skills/figmend/`](.claude/skills/figmend/)** — Workspace auto-discovery skill for **Claude Code**.
-
-Install the skill globally for all manuscript repositories in one line:
+### 3. Fix it on a copy
 
 ```bash
-# macOS / Linux (Claude Code, Codex / Antigravity, Cursor)
-mkdir -p ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills && \
-  cp -R .agents/skills/figmend ~/.claude/skills/figmend && \
-  cp -R .agents/skills/figmend ~/.agents/skills/figmend && \
-  cp -R .agents/skills/figmend ~/.gemini/config/skills/figmend
+figmend fix-submission figures/Fig1.ai --profile nature --column double -o submission/
 ```
 
-```powershell
-# Windows PowerShell (Claude Code, Codex, Antigravity)
-foreach ($d in @("$HOME\.claude\skills", "$HOME\.agents\skills", "$HOME\.gemini\config\skills")) { New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item -Recurse -Force .agents\skills\figmend "$d\figmend" }
-```
+The original is never changed. See [Using FigMend](#using-figmend) for the other commands and for connecting FigMend to an AI agent.
 
 ---
 
-## CLI Usage (All 16 Subcommands)
+## What works and known limits
+
+All results below come from testing on Windows (Illustrator 31, VectorCraft 0.24.1) with eight real multi-panel Illustrator figures. The automated tests pass in a fresh clone; see [Testing](#testing).
+
+| Feature                                                                                                                                                                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Known limits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Check** (`figmend check`, `check_compliance`)                                                                                                                                      | Reads `.pdf` and PDF-compatible `.ai`. Text stored glyph by glyph is rebuilt into lines, sizes are judged at the size the figure prints at, and repeated findings are grouped. Each finding says whether its limit comes from the journal, an unverified summary or a FigMend default; a limit the journal only recommends gives a warning, not a failure. Checking a folder also lists figures whose font, text size or panel labels differ from the rest. 0.2–2.2 s per figure. | An `.ai` saved without PDF compatibility needs Illustrator. The warnings about label alignment, plot-area alignment and grey fills are heuristics and can raise false alarms.                                                                                                                                                                                                                                                                                                                                                  |
+| **Fix with Adobe Illustrator** (`ai_attach`, `fix_compliance`, `apply_ops`, `apply_plan`, `normalize_panel`, `place_panel`, `replace_panel`, `ai_place_svg`, `export`) | Edits the open document in one batch and keeps a write-once `<stem>.figmend-orig.ai` backup. On a real figure `fix_compliance` reduced 42 failures to 3.                                                                                                                                                                                                                                                                                                                           | Tested with Illustrator 31 on Windows only. `undo` reverses stroke, colour and document-setting changes; for a batch that changed text or sizes use Edit > Undo. PDF, EPS, AI and SVG export need the document saved first. Fixes follow the journal profile across an artboard; there is no tool to recolour or re-stroke a single panel.                                                                                                                                                                                                                                                                                                    |
+| **Fix with VectorCraft** (`figmend fix-submission --engine vectorcraft`)                                                                                                               | Runs the fixes in an installed [VectorCraft](https://github.com/storytold/vectorcraft), headless, on a temporary copy; no Adobe licence needed. It edits whole text objects, so it fixes far more than FigMend's own PDF engine: on seven of eight real figures it left 3 to 32 failures where the PDF engine left 8 to 219.                                                                                                                                                            | **VectorCraft is itself still in testing (alpha), so there can be errors: always compare its output with your original.** Each run saves VectorCraft's unmodified reading (`<stem>.vectorcraft-import.pdf`) and a marked-up picture of where it differs from the original, and is refused if the colour values of an embedded image change. Opt-in and CLI only. One of the eight figures came out worse than with the PDF engine. Not available: adding panel labels, colour remapping, figures with several artboards. |
+| **Fix with FigMend's own PDF engine** (`figmend fix-submission`, `fix_for_submission`; the default without Illustrator)                                                              | Writes a fixed PDF, an LZW TIFF and a provenance file from a copy. Never writes over its input, refuses to rewrite a page it cannot fully parse, and exits 1 while failures remain.                                                                                                                                                                                                                                                                                                    | Cannot fix text the PDF stores in separate pieces, cannot embed missing fonts, and keeps the left edge of text it resizes (centred titles need re-centring). Only the input file itself is protected: give `-o` a separate output folder. Colour remapping is opt-in (`--remap-colors`).                                                                                                                                                                                                                                                                                                                    |
+| **Finish and verify** (`finish`, `verify`)                                                                                                                                           | `finish` turns an exported PDF into TIFF or PNG with a provenance file. `verify` measures a finished PDF, TIFF, PNG or JPEG (stored resolution, printed size, colour, format, file size) and exits 1 on a failure.                                                                                                                                                                                                                                                                 | `verify` is CLI only. When Ghostscript is installed the PDF is passed through it to embed fonts; without it, missing fonts stay missing.                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Look at a figure** (`snapshot`, `info`, `render_preview`, `diff`)                                                                                                              | Renders a PNG, optionally with findings marked or as seen with a colour-vision deficiency or in greyscale; lists panels, labels, text and images; compares two versions.                                                                                                                                                                                                                                                                                                               | `snapshot` and `info` are CLI only. Previews are drawn by FigMend's own renderer, not Illustrator's: on one real figure it drew overlapping legend text that Illustrator shows cleanly. Use them to find your way around, not as proof of how the figure prints.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **Clean an AI-generated SVG** (`cleanup-svg`)                                                                                                                                          | Repairs and simplifies the SVG while keeping text as text. Output is refused when the before/after render similarity falls below `--min-ssim` (default 0.98).                                                                                                                                                                                                                                                                                                                        | For an SVG that uses CSS in `<style>`, `<use>` or `<foreignObject>`, only the minus-sign fix and path simplification are applied. Keep the original.                                                                                                                                                                                                                                                                                                                                                                       |
+| **Journal profiles** (7 journals and a `custom` template)                                                                                                                              | `nature`, `elsevier`, `jci`, `science` and `cell_press` were checked against the publishers' figure guidelines in November 2026. Each YAML file marks which values the publisher states and which are FigMend defaults.                                                                                                                                                                                                                                                      | `pnas` and `cancer_research` come from third-party summaries, not the publishers' pages; every check on them says so. Always confirm against the journal's current guidelines before submitting.                                                                                                                                                                                                                                                                                                                             |
+| **Provenance** (`<stem>.provenance.json`)                                                                                                                                              | Records pixel hashes of embedded images and whether each was found unchanged in the exported PDF.                                                                                                                                                                                                                                                                                                                                                                                      | Raster-only and Illustrator exports cannot be read back and are recorded as not checked.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Not supported**                                                                                                                                                                        | CMYK and PDF/X output.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Every built-in journal asks for RGB. CMYK in a figure is reported, and a request for CMYK output is refused; export CMYK from Illustrator if a journal needs it.                                                                                                                                                                                                                                                                                                                                                                 |
+
+---
+
+## Journal profiles
+
+> `nature`, `elsevier`, `jci`, `science` and `cell_press` were checked against the publishers' figure guidelines in November 2026; each YAML file marks which values the publisher states and which are FigMend defaults. `pnas` and `cancer_research` take their values from third-party summaries, not from the publishers' pages, so every check on them carries a warning.
+
+| Profile ID          | Publisher / Journal Family                                           | Single / 1.5 / Double Width (mm)         | Built-In Variants                                   |
+| ------------------- | -------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------- |
+| `nature`          | Springer Nature (*Nature*, *Nat. Biotechnol.*, *Nat. Methods*) | `89` / `120` / `183`               | `main`, `extended_data`                         |
+| `science`         | AAAS (*Science*, *Sci. Transl. Med.*, *Sci. Adv.*)             | `57` / `121` / `184`               | `main`, `supplementary`                         |
+| `cell_press`      | Cell Press (*Cell*, *Neuron*, *Immunity*, *Mol. Cell*)       | `85` / `114` / `174`               | `main`, `graphical_abstract`                    |
+| `pnas`            | *PNAS*                                                             | `87` / `114` / `178`               | `main`, `supporting_information`                |
+| `elsevier`        | Elsevier (*Cell* partner / standard 90–190 mm journals)           | `90` / `140` / `190`               | `main`, `graphical_abstract`                    |
+| `jci`             | *Journal of Clinical Investigation*                                | any width `90`–`180`                | `main`                                            |
+| `cancer_research` | AACR (*Cancer Research*)                                           | any width `80`–`180` (tool default) | `main`                                            |
+| `custom`          | Custom lab template (`extends: nature`)                            | `89` / `120` / `183`               | `main`, `extended_data`, `graphical_abstract` |
+
+Custom YAML profiles support `extends:` inheritance and are validated against [`schemas/profile.schema.json`](schemas/profile.schema.json).
+
+---
+
+## Using FigMend
+
+### Command line
 
 ```bash
 # Start the MCP stdio server (auto-filters to 17 headless tools when Illustrator is absent, or pass --tools-mode all)
@@ -209,7 +170,83 @@ figmend corpus --dir "$FIGMEND_CORPUS_DIR" --subset fast --json-out corpus.json
 figmend bench --iterations 10
 ```
 
-### Gate Pull Requests in 3 Lines of GitHub Actions YAML
+### MCP server (`figmend mcp`)
+
+`figmend mcp` speaks MCP (`2024-11-05` / `2025-03-26` / `2025-06-18`, including `structuredContent` on `CallToolResult`) over `stdio` with zero stray stdout logging (`#![deny(clippy::print_stdout)]`).
+
+By default, `--tools-mode auto` (`FIGMEND_TOOLS_MODE=auto|headless|all`) probes Illustrator reachability once at startup: on a machine without Illustrator it advertises only the **17 headless-capable tools** (cutting `tools/list` schema token overhead by ~45%), while on workstations with Illustrator running (or `--tools-mode all`) it advertises **all 29 tools**.
+
+#### Claude Code
+
+```bash
+claude mcp add figmend -- figmend mcp
+```
+
+Or add to `.mcp.json` at the root of your manuscript repository:
+
+```json
+{
+  "mcpServers": {
+    "figmend": {
+      "command": "figmend",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+#### Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "figmend": {
+      "command": "figmend",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+#### MCP resources and tools
+
+- **Resources (zero token overhead until read)**:
+  - `figmend://profiles` — Built-in and custom journal profiles, supported `variants`, and >365-day verification staleness flags.
+  - `figmend://profiles/{id}` — Full resolved YAML/JSON ruleset (`nature`, `science`, `cell_press`, `pnas`, `elsevier`, `jci`, `cancer_research`, `custom`).
+- **Headless-Capable Tools (17 tools — always available in `auto` / `headless` / `all`)**:
+  `open_figure`, `close_figure`, `check_compliance`, `batch_check`, `diff_figures`, `render_preview` (`overlay = "none" | "findings" | "panels" | "diff"`), `get_profile`, `doctor`, `fix_for_submission`, `finish_output`, `save_fix_plan`, `save_draft`, `panel_inspect` (emits `.mplstyle` / `ggplot2` / `Prism` specs on both headless and Illustrator handles), `cleanup_svg` (including `pdf_out`), `classify_rasters`, `confirm_class`, `trace_image` (unconditionally refuses `DataImage` micrographs/blots).
+- **Live-Illustrator-Only Tools (12 tools — exposed when Illustrator is reachable or `--tools-mode all`)**:
+  `ai_attach`, `fix_compliance`, `apply_ops`, `apply_plan`, `ai_refresh`, `undo`, `export`, `create_layout`, `place_panel`, `replace_panel`, `normalize_panel`, `ai_place_svg`.
+
+### Agent skill (`SKILL.md`)
+
+FigMend ships a cross-agent [Agent Skills](https://agentskills.io) package so **Antigravity**, **Claude Code**, **Claude Desktop**, **OpenAI Codex**, **Cursor**, **Gemini CLI**, **Windsurf**, and **OpenCode** know exact minimal-turn MCP/CLI playbooks, Option A vs. Option B panel rules, and non-negotiable research-integrity guardrails:
+
+- **[`SKILL.md`](SKILL.md)** — Universal root Agent Skill operational runbook (MCP + CLI mode detection, 6 core playbooks, safety guardrails).
+- **[`.agents/skills/figmend/`](.agents/skills/figmend/)** — Workspace auto-discovery package for **Antigravity**, **OpenAI Codex**, **Gemini CLI**, and **OpenCode**, plus progressive-disclosure references:
+  - [`references/mcp-tools-and-cli.md`](.agents/skills/figmend/references/mcp-tools-and-cli.md) — All 2 `figmend://profiles` Resources, 29 MCP tools, and 16 CLI subcommands.
+  - [`references/journal-profiles.md`](.agents/skills/figmend/references/journal-profiles.md) — All 8 built-in profiles, their named variants, 29 `RuleId`s, and custom `extends:` YAML authoring.
+  - [`references/agent-setup.md`](.agents/skills/figmend/references/agent-setup.md) — Copy-paste MCP + Skill configs for every major AI coding and desktop agent.
+- **[`.claude/skills/figmend/`](.claude/skills/figmend/)** — Workspace auto-discovery skill for **Claude Code**.
+
+Install the skill globally for all manuscript repositories in one line:
+
+```bash
+# macOS / Linux (Claude Code, Codex / Antigravity, Cursor)
+mkdir -p ~/.claude/skills ~/.agents/skills ~/.gemini/config/skills && \
+  cp -R .agents/skills/figmend ~/.claude/skills/figmend && \
+  cp -R .agents/skills/figmend ~/.agents/skills/figmend && \
+  cp -R .agents/skills/figmend ~/.gemini/config/skills/figmend
+```
+
+```powershell
+# Windows PowerShell (Claude Code, Codex, Antigravity)
+foreach ($d in @("$HOME\.claude\skills", "$HOME\.agents\skills", "$HOME\.gemini\config\skills")) { New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item -Recurse -Force .agents\skills\figmend "$d\figmend" }
+```
+
+### GitHub Action
+
+Fail a pull request when a figure breaks the journal's rules:
 
 ```yaml
 - uses: ziwenzhu/FigMend@v1.0.0
@@ -222,26 +259,7 @@ See [`action.yml`](action.yml) for `column`, `variant`, `format: sarif`, and `up
 
 ---
 
-## Built-In Journal Profiles & Variants
-
-> `nature`, `elsevier`, `jci`, `science` and `cell_press` were checked against the publishers' figure guidelines in November 2026; each YAML file marks which values the publisher states and which are FigMend defaults. `pnas` and `cancer_research` take their values from third-party summaries, not from the publishers' pages, so every check on them carries a warning.
-
-| Profile ID          | Publisher / Journal Family                                           | Single / 1.5 / Double Width (mm)         | Built-In Variants                                   |
-| ------------------- | -------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------- |
-| `nature`          | Springer Nature (*Nature*, *Nat. Biotechnol.*, *Nat. Methods*) | `89` / `120` / `183`               | `main`, `extended_data`                         |
-| `science`         | AAAS (*Science*, *Sci. Transl. Med.*, *Sci. Adv.*)             | `57` / `121` / `184`               | `main`, `supplementary`                         |
-| `cell_press`      | Cell Press (*Cell*, *Neuron*, *Immunity*, *Mol. Cell*)       | `85` / `114` / `174`               | `main`, `graphical_abstract`                    |
-| `pnas`            | *PNAS*                                                             | `87` / `114` / `178`               | `main`, `supporting_information`                |
-| `elsevier`        | Elsevier (*Cell* partner / standard 90–190 mm journals)           | `90` / `140` / `190`               | `main`, `graphical_abstract`                    |
-| `jci`             | *Journal of Clinical Investigation*                                | any width `90`–`180`                | `main`                                            |
-| `cancer_research` | AACR (*Cancer Research*)                                           | any width `80`–`180` (tool default) | `main`                                            |
-| `custom`          | Custom lab template (`extends: nature`)                            | `89` / `120` / `183`               | `main`, `extended_data`, `graphical_abstract` |
-
-Custom YAML profiles support `extends:` inheritance and are validated against [`schemas/profile.schema.json`](schemas/profile.schema.json).
-
----
-
-## Key Workflows
+## Workflows
 
 ### 1. Closed-Loop Panel Re-Export (Option A) with Coding Agents
 
@@ -261,7 +279,18 @@ On Linux (not yet tested), FigMend is designed to use bundled SIL OFL **`Liberat
 
 ---
 
-## Documentation & Repository Layout
+## How it is built
+
+- **Pure Rust, no C/C++ libraries (one 18 MiB binary on Windows)**: Built on `hayro` + `lopdf` + `ttf-parser` (PDF/`.ai` inspection, rendering & TrueType `/Type0` stamping), `tiff` (compact LZW `Predictor=2` RGB exports), `kurbo` + `roxmltree` + `resvg` (live-text SVG cleanup & native `--pdf-out` vector PDF synthesis), and `palette` (Machado 2009 colour-vision simulation + CIEDE2000).
+- **Works With or Without Adobe Illustrator**:
+  - **Without Illustrator (`figmend-pdf`, or VectorCraft through `figmend-vc`)**: Parallel folder checks (`rayon`; 0.2–2.2 s per real multi-panel figure), fixes through an installed VectorCraft (`--engine vectorcraft`, opt-in) or FigMend's own PDF engine, semantic + visual figure diffs, supersampled `800 px` previews with numbered `#1..#N` callout badges, `.figmend-plan.json` fix plans, and pure-Rust TrueType `/Type0` (`CIDFontType2` + `/FontFile2` + `/ToUnicode`) stamped PDF / LZW-TIFF submission exports (`AddPanelLabels`, `U+2212` minus signs, `Symbol` `'10 mM' → '10 μM'` transcoding) that never mutate master `.ai` files.
+  - **Live Illustrator (`figmend-ai`)**: 3-call edit cycle (`ai_attach` → Rust plan → single `bridge.jsx` preflighted batch) over native in-process Windows STA COM (macOS AppleEvents is implemented but untested), backed by write-once `<stem>.figmend-orig.ai` backups and deterministic `undo`.
+- **Closed-Loop Panel Replacement (Option A) & In-Place Normalization (Option B)**: Emits exact 100%-scale Matplotlib `.mplstyle` and R `ggplot2` `theme_figmend()` slot themes so coding agents re-export scaled plots cleanly and call `replace_panel` while preserving Illustrator-added significance stars and brackets.
+- **Cryptographic Research Integrity (`provenance.json`)**: Tracks raw `blake3` pixel digests for every placed/embedded micrograph, gel, or blot across edits and exports; never traces or recolors `DataImage` rasters.
+
+---
+
+## Documentation
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Crate dependency graph, `+Y`-down `ArtboardMm` & 2×2 SVD invariants, 3-call `bridge.jsx` protocol, Linux font-metrics design, and `provenance.json` verification.
 - **[docs/PROFILES_AND_AGENTS.md](docs/PROFILES_AND_AGENTS.md)** — Authoring journal YAML profiles & variants, closed-loop `.mplstyle` / `ggplot2` agent recipes, `.figmend-plan.json` collaborator handoffs, and Ubuntu font setup.
