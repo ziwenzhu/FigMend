@@ -10,6 +10,25 @@
 <p align="center"><strong>Check and fix scientific figures for journal submission, fast.</strong><br>
 Adobe Illustrator (<code>.ai</code>), PDF and AI-generated SVG figures · one Rust binary · version 1.0.0</p>
 
+## Get started
+
+Open your AI assistant (Claude Code, Claude Desktop, Codex, Cursor or similar) and say:
+
+> **Set up FigMend from https://github.com/ziwenzhu/FigMend**
+
+Then ask it things like *"Check Fig1.ai for Nature"* or *"Fix my figure for Cell and save a copy for submission."* The assistant does the installing and the commands for you. Your original files are never changed.
+
+<details>
+<summary>Instructions for the AI assistant</summary>
+
+1. Install FigMend: download the release for this system from https://github.com/ziwenzhu/FigMend/releases, or run `cargo install --git https://github.com/ziwenzhu/FigMend figmend-cli --locked` if Rust 1.95+ is available.
+2. Run `figmend doctor` and tell the user what it found (fonts, Illustrator, VectorCraft, Ghostscript).
+3. Register the MCP server (`figmend mcp`) with this agent. For Claude Code: `claude mcp add figmend -- figmend mcp`. Configs for other agents are in [agent-setup.md](.agents/skills/figmend/references/agent-setup.md).
+4. Install the agent skill from [`.agents/skills/figmend/`](.agents/skills/figmend/) (see [Agent skill](#agent-skill-skillmd)) and follow [`SKILL.md`](SKILL.md) when working on figures.
+5. Never overwrite the user's original figure; write fixed files to a separate folder.
+
+</details>
+
 > [!IMPORTANT]
 > **FigMend 1.0.0 has only been tested on Windows** (with Illustrator 31 and VectorCraft 0.24.1, on eight real multi-panel figures). The macOS and Linux builds compile and pass the automated tests in CI, but they have not been tried on real figures, and the Illustrator connection on macOS has never been run. Please report problems on other systems as [issues](https://github.com/ziwenzhu/FigMend/issues).
 
@@ -21,7 +40,8 @@ FigMend checks Adobe Illustrator (`.ai`) and PDF figures against journal specifi
 
 ## Contents
 
-- [Quickstart](#quickstart)
+- [Get started](#get-started)
+- [Manual setup](#manual-setup)
 - [What works and known limits](#what-works-and-known-limits)
 - [Journal profiles](#journal-profiles)
 - [Using FigMend](#using-figmend): [command line](#command-line), [MCP server](#mcp-server-figmend-mcp), [agent skill](#agent-skill-skillmd), [GitHub Action](#github-action)
@@ -31,7 +51,9 @@ FigMend checks Adobe Illustrator (`.ai`) and PDF figures against journal specifi
 
 ---
 
-## Quickstart
+## Manual setup
+
+If you prefer to install and run FigMend yourself:
 
 ### 1. Install
 
