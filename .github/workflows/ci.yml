@@ -33,10 +33,14 @@ jobs:
       - name: Run Clippy (--all-targets -D warnings, deny print_stdout)
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Audit licenses & GUI-crate bans (cargo-deny)
-        uses: EmbarkStudios/cargo-deny-action@v2
+      # Run cargo-deny on the runner itself: the cargo-deny Docker action cannot
+      # install the toolchain that rust-toolchain.toml asks for.
+      - uses: taiki-e/install-action@v2
         with:
-          arguments: check
+          tool: cargo-deny
+
+      - name: Audit licenses & GUI-crate bans (cargo-deny)
+        run: cargo deny check
 
   test:
     name: Workspace Tests & Golden Fixtures (${{ matrix.os }})

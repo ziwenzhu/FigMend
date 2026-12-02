@@ -10,6 +10,12 @@ no-default-features = false
 version = 2
 yanked = "deny"
 unmaintained = "workspace"
+ignore = [
+    # `ttf-parser` is unmaintained and has no successor release. It is also pulled
+    # in by resvg/fontdb/rustybuzz, so dropping it needs a move to `skrifa` there
+    # too. Revisit when those crates switch.
+    { id = "RUSTSEC-2026-0192", reason = "unmaintained, no fixed release; also a transitive dep of resvg/fontdb" },
+]
 
 [licenses]
 version = 2

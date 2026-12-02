@@ -44,7 +44,7 @@ fontdb = "0.23"
 image = { version = "0.25", default-features = false, features = ["png", "tiff", "jpeg", "gif", "webp"] }
 image-compare = "0.4"
 kurbo = "0.11"
-lopdf = { version = "0.35", default-features = false, features = ["nom_parser", "rayon"] }
+lopdf = { version = "0.42", default-features = false, features = ["rayon"] }
 mio = "1.0"
 palette = { version = "0.7", default-features = false, features = ["std", "approx"] }
 png = "0.18"
@@ -57,7 +57,7 @@ tempfile = "3.14"
 thiserror = "2.0"
 tiff = "0.11"
 tiny-skia = "0.11"
-tokio = { version = "1.42", features = ["rt", "rt-multi-thread", "macros", "sync", "io-std", "io-util", "time", "process"] }
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros", "sync", "io-std", "io-util", "time", "process"] }
 
 [profile.release]
 strip = "symbols"
