@@ -65,9 +65,11 @@ pub struct GhostscriptResult {
 /// Validate that a Ghostscript binary path is NOT a Windows GUI binary (`gswin64.exe` / `gswin32.exe`),
 /// which would pop up an interactive window and hang a headless MCP server.
 pub fn validate_console_ghostscript_binary(path: &Path) -> Result<(), PdfError> {
-    let file_name = path
-        .file_name()
-        .and_then(|n| n.to_str())
+    // Split on both separators so a Windows path is recognised on any host.
+    let path_str = path.to_string_lossy();
+    let file_name = path_str
+        .rsplit(['/', '\\'])
+        .next()
         .unwrap_or_default()
         .to_ascii_lowercase();
 

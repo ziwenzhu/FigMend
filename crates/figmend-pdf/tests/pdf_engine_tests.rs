@@ -694,7 +694,6 @@ fn tiff_lzw_predictor2_rgb_tags_and_size_cap() {
         dpi: 600.0,
         max_file_size_mb: Some(10.0),
         enforce_size_cap: true,
-        ..TiffExportOptions::default()
     };
     let rgb_rep =
         export_tiff_file(&rgb_tiff_path, w, h, &rgb, false, &rgb_opts).expect("export RGB TIFF");
@@ -740,7 +739,6 @@ fn tiff_lzw_predictor2_rgb_tags_and_size_cap() {
         dpi: 600.0,
         max_file_size_mb: Some(0.000_01),
         enforce_size_cap: true,
-        ..TiffExportOptions::default()
     };
     let size_err = encode_tiff_with_options(w, h, &rgb, false, &tiny_cap_opts)
         .expect_err("must reject TIFF exceeding max_file_size_mb");
