@@ -513,15 +513,11 @@ fn compare_measurements(a: &figmend_model::FigureModel, b: &figmend_model::Figur
         .collect();
     a_strokes.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
     b_strokes.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
-    if a_strokes.len() == b_strokes.len()
+    !(a_strokes.len() == b_strokes.len()
         && a_strokes
             .iter()
             .zip(b_strokes.iter())
-            .any(|(x, y)| (x - y).abs() > 0.01)
-    {
-        return false;
-    }
-    true
+            .any(|(x, y)| (x - y).abs() > 0.01))
 }
 
 fn compute_ssim_and_heatmap(
