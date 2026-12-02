@@ -2,9 +2,12 @@
   <img src="docs/images/speed-concept-art.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="820">
 </p>
 
-<img src="docs/images/logo-512.png" alt="FigMend icon: three glass bars joined by a stitched line" width="110" align="left">
+<img src="docs/images/logo-512.png" alt="FigMend icon: three glass bars joined by a stitched line" width="110" align="left" hspace="12">
 
-<h1>FigMend</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.svg">
+  <img src="docs/images/wordmark-light.svg" alt="FigMend" height="48">
+</picture>
 
 <p><strong>Check and fix scientific figures for journal submission, fast.</strong><br>
 Adobe Illustrator (<code>.ai</code>), PDF and AI-generated SVG figures · one Rust binary · version 1.0.0</p>
