@@ -65,6 +65,7 @@ jobs:
           printf '%s\n' \
             "ttf-mscorefonts-installer msttcorefonts/accept-mscorefonts-eula boolean true" \
             "ttf-mscorefonts-installer ttf-mscorefonts-installer/accept-mscorefonts-eula boolean true" \
+            "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula boolean true" \
             | sudo debconf-set-selections
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q ttf-mscorefonts-installer
           sudo debconf-show ttf-mscorefonts-installer || true
