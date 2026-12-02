@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="720">
+  <img src="docs/images/banner.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="100%">
 </p>
 
 <img src="docs/images/logo-512.png" alt="FigMend icon: three glass bars joined by a stitched line" width="110" align="left" hspace="12">
