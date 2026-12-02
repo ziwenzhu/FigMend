@@ -1,0 +1,117 @@
+# ==============================================================================
+# Custom Journal Profile Template (demonstrates `extends` inheritance)
+# ==============================================================================
+# HOW TO CUSTOMIZE FOR YOUR TARGET JOURNAL OR LAB STANDARD:
+#   1. Copy this file to `profiles/<your_journal>.yaml`.
+#   2. Set a unique `id` (matching the filename without `.yaml`) and `name`.
+#   3. Set `extends` to the closest built-in profile (`nature`, `science`,
+#      `cell_press`, `pnas`, `elsevier`, or `jci`),
+#      or remove `extends` if you want to specify every section from scratch.
+#   4. Keep only the sections you want to override (omitted sections such as
+#      `widths_mm`, `fonts`, and `lines` below are inherited automatically from
+#      `nature`), and update `source_url` and `last_verified` ("YYYY-MM-DD").
+# ==============================================================================
+# NOT VERIFIED: these values were written from memory and have not been checked against the
+# publisher's current author guidelines (see `source_url`). `last_verified` stays
+# "unverified" until someone checks every value there and replaces it with that date.
+
+id: custom
+name: "Custom Journal Template (extends Nature)"
+extends: nature
+source_url: "https://www.nature.com/nature/for-authors/final-submission"
+last_verified: "unverified"
+
+# Inherited from `nature` unless uncommented:
+# widths_mm:
+#   single: 89
+#   one_and_half: 120
+#   double: 183
+#
+# fonts:
+#   allowed:
+#     - Arial
+#     - Helvetica
+#   size_pt:
+#     min: 5
+#     max: 7
+#   panel_label:
+#     size_pt: 8
+#     weight: bold
+#     case: lower
+#     style: "a"
+#
+# lines:
+#   min_width_pt: 0.25
+
+# Example override: slightly shorter page height to leave room for longer captions.
+max_height_mm: 235
+
+# Example override: keep Nature's print DPI rules and 600 ppi live-effects setting.
+raster:
+  min_dpi:
+    photo: 300
+    line_art: 1000
+    combination: 600
+  min_effects_dpi: 600
+
+# Example override: stricter colorblind contrast threshold (CIEDE2000 >= 6.0).
+color:
+  mode: RGB
+  allow_cmyk: false
+  min_cvd_delta_e: 6.0
+
+# Example override: tighter 25 MB upload cap and PNG allowed for raster exports.
+formats:
+  preferred:
+    - pdf
+    - eps
+    - ai
+  raster:
+    - tiff
+    - png
+  max_file_size_mb: 25
+
+# Active compliance rules (remove any rule your target venue does not enforce):
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+# Optional figure variants (for example `--variant extended_data` or `graphical_abstract`):
+variants:
+  extended_data:
+    max_height_mm: 180
+    formats:
+      preferred:
+        - pdf
+        - tiff
+        - png
+      raster:
+        - tiff
+        - png
+        - jpg
+      max_file_size_mb: 15
+  graphical_abstract:
+    widths_mm:
+      single: 89
+      one_and_half: 120
+      double: 183
+    max_height_mm: 110
+    formats:
+      preferred:
+        - pdf
+        - tiff
+        - png
+      raster:
+        - tiff
+        - png
+      max_file_size_mb: 10
+    rules:
+      - no_text_outlines
+      - fonts_embedded
+      - no_type3_fonts
+      - colorblind_safe
+      - true_minus_sign

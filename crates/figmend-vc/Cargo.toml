@@ -1,0 +1,28 @@
+[package]
+name = "figmend-vc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "VectorCraft headless adapter (InProcessVcBackend + SubprocessVcBackend MCP JSON-RPC + pure-Rust figmend-pdf fallback) for FigMend"
+
+[lints]
+workspace = true
+
+[features]
+default = []
+in-process-vc = []
+
+[dependencies]
+blake3.workspace = true
+figmend-model.workspace = true
+figmend-pdf.workspace = true
+image.workspace = true
+lopdf.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tiff = { version = "0.11", default-features = false, features = ["lzw", "deflate"] }
+tokio.workspace = true

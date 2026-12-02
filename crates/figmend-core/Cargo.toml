@@ -1,0 +1,37 @@
+[package]
+name = "figmend-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared FigMend service, bounded LRU SessionStore, IllustratorLock, backups, provenance, corpus runner, and workflow orchestration"
+
+[lints]
+workspace = true
+
+[dependencies]
+ahash.workspace = true
+blake3.workspace = true
+figmend-ai.workspace = true
+figmend-model.workspace = true
+figmend-pdf.workspace = true
+figmend-plan.workspace = true
+figmend-rules.workspace = true
+figmend-svg.workspace = true
+figmend-vc.workspace = true
+fontdb.workspace = true
+image.workspace = true
+image-compare.workspace = true
+kurbo.workspace = true
+lopdf.workspace = true
+mio.workspace = true
+png.workspace = true
+rayon.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tiff.workspace = true
+tokio.workspace = true

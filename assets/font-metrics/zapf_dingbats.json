@@ -1,0 +1,814 @@
+{
+  "encoding": "ZapfDingbats",
+  "description": "Adobe ITC Zapf Dingbats single-byte (0x20..0xFE) and TrueType PUA (0xF020..0xF0FE) to canonical Unicode map",
+  "mappings": {
+    "0x20": {
+      "unicode": "U+0020",
+      "char": " "
+    },
+    "0x21": {
+      "unicode": "U+2701",
+      "char": "✁"
+    },
+    "0x22": {
+      "unicode": "U+2702",
+      "char": "✂"
+    },
+    "0x23": {
+      "unicode": "U+2703",
+      "char": "✃"
+    },
+    "0x24": {
+      "unicode": "U+2704",
+      "char": "✄"
+    },
+    "0x25": {
+      "unicode": "U+260E",
+      "char": "☎"
+    },
+    "0x26": {
+      "unicode": "U+2706",
+      "char": "✆"
+    },
+    "0x27": {
+      "unicode": "U+2707",
+      "char": "✇"
+    },
+    "0x28": {
+      "unicode": "U+2708",
+      "char": "✈"
+    },
+    "0x29": {
+      "unicode": "U+2709",
+      "char": "✉"
+    },
+    "0x2A": {
+      "unicode": "U+261B",
+      "char": "☛"
+    },
+    "0x2B": {
+      "unicode": "U+261E",
+      "char": "☞"
+    },
+    "0x2C": {
+      "unicode": "U+270C",
+      "char": "✌"
+    },
+    "0x2D": {
+      "unicode": "U+270D",
+      "char": "✍"
+    },
+    "0x2E": {
+      "unicode": "U+270E",
+      "char": "✎"
+    },
+    "0x2F": {
+      "unicode": "U+270F",
+      "char": "✏"
+    },
+    "0x30": {
+      "unicode": "U+2710",
+      "char": "✐"
+    },
+    "0x31": {
+      "unicode": "U+2711",
+      "char": "✑"
+    },
+    "0x32": {
+      "unicode": "U+2712",
+      "char": "✒"
+    },
+    "0x33": {
+      "unicode": "U+2713",
+      "char": "✓"
+    },
+    "0x34": {
+      "unicode": "U+2714",
+      "char": "✔"
+    },
+    "0x35": {
+      "unicode": "U+2715",
+      "char": "✕"
+    },
+    "0x36": {
+      "unicode": "U+2716",
+      "char": "✖"
+    },
+    "0x37": {
+      "unicode": "U+2717",
+      "char": "✗"
+    },
+    "0x38": {
+      "unicode": "U+2718",
+      "char": "✘"
+    },
+    "0x39": {
+      "unicode": "U+2719",
+      "char": "✙"
+    },
+    "0x3A": {
+      "unicode": "U+271A",
+      "char": "✚"
+    },
+    "0x3B": {
+      "unicode": "U+271B",
+      "char": "✛"
+    },
+    "0x3C": {
+      "unicode": "U+271C",
+      "char": "✜"
+    },
+    "0x3D": {
+      "unicode": "U+271D",
+      "char": "✝"
+    },
+    "0x3E": {
+      "unicode": "U+271E",
+      "char": "✞"
+    },
+    "0x3F": {
+      "unicode": "U+271F",
+      "char": "✟"
+    },
+    "0x40": {
+      "unicode": "U+2720",
+      "char": "✠"
+    },
+    "0x41": {
+      "unicode": "U+2721",
+      "char": "✡"
+    },
+    "0x42": {
+      "unicode": "U+2722",
+      "char": "✢"
+    },
+    "0x43": {
+      "unicode": "U+2723",
+      "char": "✣"
+    },
+    "0x44": {
+      "unicode": "U+2724",
+      "char": "✤"
+    },
+    "0x45": {
+      "unicode": "U+2725",
+      "char": "✥"
+    },
+    "0x46": {
+      "unicode": "U+2726",
+      "char": "✦"
+    },
+    "0x47": {
+      "unicode": "U+2727",
+      "char": "✧"
+    },
+    "0x48": {
+      "unicode": "U+2605",
+      "char": "★"
+    },
+    "0x49": {
+      "unicode": "U+2729",
+      "char": "✩"
+    },
+    "0x4A": {
+      "unicode": "U+272A",
+      "char": "✪"
+    },
+    "0x4B": {
+      "unicode": "U+272B",
+      "char": "✫"
+    },
+    "0x4C": {
+      "unicode": "U+272C",
+      "char": "✬"
+    },
+    "0x4D": {
+      "unicode": "U+272D",
+      "char": "✭"
+    },
+    "0x4E": {
+      "unicode": "U+272E",
+      "char": "✮"
+    },
+    "0x4F": {
+      "unicode": "U+272F",
+      "char": "✯"
+    },
+    "0x50": {
+      "unicode": "U+2730",
+      "char": "✰"
+    },
+    "0x51": {
+      "unicode": "U+2731",
+      "char": "✱"
+    },
+    "0x52": {
+      "unicode": "U+2732",
+      "char": "✲"
+    },
+    "0x53": {
+      "unicode": "U+2733",
+      "char": "✳"
+    },
+    "0x54": {
+      "unicode": "U+2734",
+      "char": "✴"
+    },
+    "0x55": {
+      "unicode": "U+2735",
+      "char": "✵"
+    },
+    "0x56": {
+      "unicode": "U+2736",
+      "char": "✶"
+    },
+    "0x57": {
+      "unicode": "U+2737",
+      "char": "✷"
+    },
+    "0x58": {
+      "unicode": "U+2738",
+      "char": "✸"
+    },
+    "0x59": {
+      "unicode": "U+2739",
+      "char": "✹"
+    },
+    "0x5A": {
+      "unicode": "U+273A",
+      "char": "✺"
+    },
+    "0x5B": {
+      "unicode": "U+273B",
+      "char": "✻"
+    },
+    "0x5C": {
+      "unicode": "U+273C",
+      "char": "✼"
+    },
+    "0x5D": {
+      "unicode": "U+273D",
+      "char": "✽"
+    },
+    "0x5E": {
+      "unicode": "U+273E",
+      "char": "✾"
+    },
+    "0x5F": {
+      "unicode": "U+273F",
+      "char": "✿"
+    },
+    "0x60": {
+      "unicode": "U+2740",
+      "char": "❀"
+    },
+    "0x61": {
+      "unicode": "U+2741",
+      "char": "❁"
+    },
+    "0x62": {
+      "unicode": "U+2742",
+      "char": "❂"
+    },
+    "0x63": {
+      "unicode": "U+2743",
+      "char": "❃"
+    },
+    "0x64": {
+      "unicode": "U+2744",
+      "char": "❄"
+    },
+    "0x65": {
+      "unicode": "U+2745",
+      "char": "❅"
+    },
+    "0x66": {
+      "unicode": "U+2746",
+      "char": "❆"
+    },
+    "0x67": {
+      "unicode": "U+2747",
+      "char": "❇"
+    },
+    "0x68": {
+      "unicode": "U+2748",
+      "char": "❈"
+    },
+    "0x69": {
+      "unicode": "U+2749",
+      "char": "❉"
+    },
+    "0x6A": {
+      "unicode": "U+274A",
+      "char": "❊"
+    },
+    "0x6B": {
+      "unicode": "U+274B",
+      "char": "❋"
+    },
+    "0x6C": {
+      "unicode": "U+25CF",
+      "char": "●"
+    },
+    "0x6D": {
+      "unicode": "U+274D",
+      "char": "❍"
+    },
+    "0x6E": {
+      "unicode": "U+25A0",
+      "char": "■"
+    },
+    "0x6F": {
+      "unicode": "U+274F",
+      "char": "❏"
+    },
+    "0x70": {
+      "unicode": "U+2750",
+      "char": "❐"
+    },
+    "0x71": {
+      "unicode": "U+2751",
+      "char": "❑"
+    },
+    "0x72": {
+      "unicode": "U+2752",
+      "char": "❒"
+    },
+    "0x73": {
+      "unicode": "U+25B2",
+      "char": "▲"
+    },
+    "0x74": {
+      "unicode": "U+25BC",
+      "char": "▼"
+    },
+    "0x75": {
+      "unicode": "U+25C6",
+      "char": "◆"
+    },
+    "0x76": {
+      "unicode": "U+2756",
+      "char": "❖"
+    },
+    "0x77": {
+      "unicode": "U+25D7",
+      "char": "◗"
+    },
+    "0x78": {
+      "unicode": "U+2758",
+      "char": "❘"
+    },
+    "0x79": {
+      "unicode": "U+2759",
+      "char": "❙"
+    },
+    "0x7A": {
+      "unicode": "U+275A",
+      "char": "❚"
+    },
+    "0x7B": {
+      "unicode": "U+275B",
+      "char": "❛"
+    },
+    "0x7C": {
+      "unicode": "U+275C",
+      "char": "❜"
+    },
+    "0x7D": {
+      "unicode": "U+275D",
+      "char": "❝"
+    },
+    "0x7E": {
+      "unicode": "U+275E",
+      "char": "❞"
+    },
+    "0x80": {
+      "unicode": "U+2768",
+      "char": "❨"
+    },
+    "0x81": {
+      "unicode": "U+2769",
+      "char": "❩"
+    },
+    "0x82": {
+      "unicode": "U+276A",
+      "char": "❪"
+    },
+    "0x83": {
+      "unicode": "U+276B",
+      "char": "❫"
+    },
+    "0x84": {
+      "unicode": "U+276C",
+      "char": "❬"
+    },
+    "0x85": {
+      "unicode": "U+276D",
+      "char": "❭"
+    },
+    "0x86": {
+      "unicode": "U+276E",
+      "char": "❮"
+    },
+    "0x87": {
+      "unicode": "U+276F",
+      "char": "❯"
+    },
+    "0x88": {
+      "unicode": "U+2770",
+      "char": "❰"
+    },
+    "0x89": {
+      "unicode": "U+2771",
+      "char": "❱"
+    },
+    "0x8A": {
+      "unicode": "U+2772",
+      "char": "❲"
+    },
+    "0x8B": {
+      "unicode": "U+2773",
+      "char": "❳"
+    },
+    "0x8C": {
+      "unicode": "U+2774",
+      "char": "❴"
+    },
+    "0x8D": {
+      "unicode": "U+2775",
+      "char": "❵"
+    },
+    "0xA1": {
+      "unicode": "U+2761",
+      "char": "❡"
+    },
+    "0xA2": {
+      "unicode": "U+2762",
+      "char": "❢"
+    },
+    "0xA3": {
+      "unicode": "U+2763",
+      "char": "❣"
+    },
+    "0xA4": {
+      "unicode": "U+2764",
+      "char": "❤"
+    },
+    "0xA5": {
+      "unicode": "U+2765",
+      "char": "❥"
+    },
+    "0xA6": {
+      "unicode": "U+2766",
+      "char": "❦"
+    },
+    "0xA7": {
+      "unicode": "U+2767",
+      "char": "❧"
+    },
+    "0xA8": {
+      "unicode": "U+2663",
+      "char": "♣"
+    },
+    "0xA9": {
+      "unicode": "U+2666",
+      "char": "♦"
+    },
+    "0xAA": {
+      "unicode": "U+2665",
+      "char": "♥"
+    },
+    "0xAB": {
+      "unicode": "U+2660",
+      "char": "♠"
+    },
+    "0xAC": {
+      "unicode": "U+2460",
+      "char": "①"
+    },
+    "0xAD": {
+      "unicode": "U+2461",
+      "char": "②"
+    },
+    "0xAE": {
+      "unicode": "U+2462",
+      "char": "③"
+    },
+    "0xAF": {
+      "unicode": "U+2463",
+      "char": "④"
+    },
+    "0xB0": {
+      "unicode": "U+2464",
+      "char": "⑤"
+    },
+    "0xB1": {
+      "unicode": "U+2465",
+      "char": "⑥"
+    },
+    "0xB2": {
+      "unicode": "U+2466",
+      "char": "⑦"
+    },
+    "0xB3": {
+      "unicode": "U+2467",
+      "char": "⑧"
+    },
+    "0xB4": {
+      "unicode": "U+2468",
+      "char": "⑨"
+    },
+    "0xB5": {
+      "unicode": "U+2469",
+      "char": "⑩"
+    },
+    "0xB6": {
+      "unicode": "U+2776",
+      "char": "❶"
+    },
+    "0xB7": {
+      "unicode": "U+2777",
+      "char": "❷"
+    },
+    "0xB8": {
+      "unicode": "U+2778",
+      "char": "❸"
+    },
+    "0xB9": {
+      "unicode": "U+2779",
+      "char": "❹"
+    },
+    "0xBA": {
+      "unicode": "U+277A",
+      "char": "❺"
+    },
+    "0xBB": {
+      "unicode": "U+277B",
+      "char": "❻"
+    },
+    "0xBC": {
+      "unicode": "U+277C",
+      "char": "❼"
+    },
+    "0xBD": {
+      "unicode": "U+277D",
+      "char": "❽"
+    },
+    "0xBE": {
+      "unicode": "U+277E",
+      "char": "❾"
+    },
+    "0xBF": {
+      "unicode": "U+277F",
+      "char": "❿"
+    },
+    "0xC0": {
+      "unicode": "U+2780",
+      "char": "➀"
+    },
+    "0xC1": {
+      "unicode": "U+2781",
+      "char": "➁"
+    },
+    "0xC2": {
+      "unicode": "U+2782",
+      "char": "➂"
+    },
+    "0xC3": {
+      "unicode": "U+2783",
+      "char": "➃"
+    },
+    "0xC4": {
+      "unicode": "U+2784",
+      "char": "➄"
+    },
+    "0xC5": {
+      "unicode": "U+2785",
+      "char": "➅"
+    },
+    "0xC6": {
+      "unicode": "U+2786",
+      "char": "➆"
+    },
+    "0xC7": {
+      "unicode": "U+2787",
+      "char": "➇"
+    },
+    "0xC8": {
+      "unicode": "U+2788",
+      "char": "➈"
+    },
+    "0xC9": {
+      "unicode": "U+2789",
+      "char": "➉"
+    },
+    "0xCA": {
+      "unicode": "U+278A",
+      "char": "➊"
+    },
+    "0xCB": {
+      "unicode": "U+278B",
+      "char": "➋"
+    },
+    "0xCC": {
+      "unicode": "U+278C",
+      "char": "➌"
+    },
+    "0xCD": {
+      "unicode": "U+278D",
+      "char": "➍"
+    },
+    "0xCE": {
+      "unicode": "U+278E",
+      "char": "➎"
+    },
+    "0xCF": {
+      "unicode": "U+278F",
+      "char": "➏"
+    },
+    "0xD0": {
+      "unicode": "U+2790",
+      "char": "➐"
+    },
+    "0xD1": {
+      "unicode": "U+2791",
+      "char": "➑"
+    },
+    "0xD2": {
+      "unicode": "U+2792",
+      "char": "➒"
+    },
+    "0xD3": {
+      "unicode": "U+2793",
+      "char": "➓"
+    },
+    "0xD4": {
+      "unicode": "U+2794",
+      "char": "➔"
+    },
+    "0xD5": {
+      "unicode": "U+2192",
+      "char": "→"
+    },
+    "0xD6": {
+      "unicode": "U+2194",
+      "char": "↔"
+    },
+    "0xD7": {
+      "unicode": "U+2195",
+      "char": "↕"
+    },
+    "0xD8": {
+      "unicode": "U+2798",
+      "char": "➘"
+    },
+    "0xD9": {
+      "unicode": "U+2799",
+      "char": "➙"
+    },
+    "0xDA": {
+      "unicode": "U+279A",
+      "char": "➚"
+    },
+    "0xDB": {
+      "unicode": "U+279B",
+      "char": "➛"
+    },
+    "0xDC": {
+      "unicode": "U+279C",
+      "char": "➜"
+    },
+    "0xDD": {
+      "unicode": "U+279D",
+      "char": "➝"
+    },
+    "0xDE": {
+      "unicode": "U+279E",
+      "char": "➞"
+    },
+    "0xDF": {
+      "unicode": "U+279F",
+      "char": "➟"
+    },
+    "0xE0": {
+      "unicode": "U+27A0",
+      "char": "➠"
+    },
+    "0xE1": {
+      "unicode": "U+27A1",
+      "char": "➡"
+    },
+    "0xE2": {
+      "unicode": "U+27A2",
+      "char": "➢"
+    },
+    "0xE3": {
+      "unicode": "U+27A3",
+      "char": "➣"
+    },
+    "0xE4": {
+      "unicode": "U+27A4",
+      "char": "➤"
+    },
+    "0xE5": {
+      "unicode": "U+27A5",
+      "char": "➥"
+    },
+    "0xE6": {
+      "unicode": "U+27A6",
+      "char": "➦"
+    },
+    "0xE7": {
+      "unicode": "U+27A7",
+      "char": "➧"
+    },
+    "0xE8": {
+      "unicode": "U+27A8",
+      "char": "➨"
+    },
+    "0xE9": {
+      "unicode": "U+27A9",
+      "char": "➩"
+    },
+    "0xEA": {
+      "unicode": "U+27AA",
+      "char": "➪"
+    },
+    "0xEB": {
+      "unicode": "U+27AB",
+      "char": "➫"
+    },
+    "0xEC": {
+      "unicode": "U+27AC",
+      "char": "➬"
+    },
+    "0xED": {
+      "unicode": "U+27AD",
+      "char": "➭"
+    },
+    "0xEE": {
+      "unicode": "U+27AE",
+      "char": "➮"
+    },
+    "0xEF": {
+      "unicode": "U+27AF",
+      "char": "➯"
+    },
+    "0xF1": {
+      "unicode": "U+27B1",
+      "char": "➱"
+    },
+    "0xF2": {
+      "unicode": "U+27B2",
+      "char": "➲"
+    },
+    "0xF3": {
+      "unicode": "U+27B3",
+      "char": "➳"
+    },
+    "0xF4": {
+      "unicode": "U+27B4",
+      "char": "➴"
+    },
+    "0xF5": {
+      "unicode": "U+27B5",
+      "char": "➵"
+    },
+    "0xF6": {
+      "unicode": "U+27B6",
+      "char": "➶"
+    },
+    "0xF7": {
+      "unicode": "U+27B7",
+      "char": "➷"
+    },
+    "0xF8": {
+      "unicode": "U+27B8",
+      "char": "➸"
+    },
+    "0xF9": {
+      "unicode": "U+27B9",
+      "char": "➹"
+    },
+    "0xFA": {
+      "unicode": "U+27BA",
+      "char": "➺"
+    },
+    "0xFB": {
+      "unicode": "U+27BB",
+      "char": "➻"
+    },
+    "0xFC": {
+      "unicode": "U+27BC",
+      "char": "➼"
+    },
+    "0xFD": {
+      "unicode": "U+27BD",
+      "char": "➽"
+    },
+    "0xFE": {
+      "unicode": "U+27BE",
+      "char": "➾"
+    }
+  }
+}

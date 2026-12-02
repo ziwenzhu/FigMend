@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <!-- Synthetic golden fixture for non-auto-fixable SVG pathologies:
+       1. OutlinedTextCluster: 6 glyph-sized <path> outlines aligned on y=40..48 baseline with 0 live <text>
+       2. EmbeddedBase64Raster: disguised 1x1 PNG data URI inside <image> -->
+  <g id="outlined_heading" fill="#111827">
+    <path d="M 20 48 L 23 38 L 26 48 Z M 21.5 45 L 24.5 45"/>
+    <path d="M 29 48 L 29 38 L 34 38 L 34 43 L 29 43"/>
+    <path d="M 37 38 L 43 38 M 40 38 L 40 48"/>
+    <path d="M 46 48 L 46 38 L 51 38 L 51 48 Z"/>
+    <path d="M 54 48 L 54 38 L 59 48 L 59 38"/>
+    <path d="M 62 48 L 62 38 L 67 38 M 62 43 L 66 43 M 62 48 L 67 48"/>
+  </g>
+  <image id="disguised_blot" x="20" y="64" width="60" height="40"
+         href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="/>
+</svg>

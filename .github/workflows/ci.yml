@@ -1,0 +1,257 @@
+name: CI & Release
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["v*", "V*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  lint-and-deny:
+    name: Clippy, Format & Supply-Chain Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy (--all-targets -D warnings, deny print_stdout)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Audit licenses & GUI-crate bans (cargo-deny)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          arguments: check
+
+  test:
+    name: Workspace Tests & Golden Fixtures (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run full workspace unit & integration tests
+        run: cargo test --workspace
+
+      - name: Compile Criterion benchmark targets
+        run: cargo bench --workspace --no-run
+
+      - name: Smoke-test CLI doctor, profiles & golden SVG/PDF/AI fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo run -p figmend-cli -- doctor --format json > "${RUNNER_TEMP}/doctor.json"
+          cargo run -p figmend-cli -- profiles nature --format json > "${RUNNER_TEMP}/nature.json"
+          cargo run -p figmend-cli -- cleanup-svg tests/golden/messy_chatgpt_pathway.svg \
+            -o "${RUNNER_TEMP}/cleaned_pathway.svg" \
+            --pdf-out "${RUNNER_TEMP}/cleaned_pathway.pdf" \
+            --format json > "${RUNNER_TEMP}/svg_report.json"
+          cargo run -p figmend-cli -- check tests/golden/compliant_nature_single.pdf \
+            --profile nature --column single --ci
+          cargo run -p figmend-cli -- check tests/golden/multi_artboard_main_and_ed.ai \
+            --profile nature --column auto --ci
+          if cargo run -p figmend-cli -- check tests/golden/noncompliant_nature_2panel.pdf \
+            --profile nature --column single --ci; then
+            echo "Expected noncompliant_nature_2panel.pdf to exit non-zero under --ci" >&2
+            exit 1
+          fi
+          cargo run -p figmend-cli -- save-plan tests/golden/noncompliant_nature_2panel.pdf \
+            --profile nature --column single -o "${RUNNER_TEMP}/noncompliant.figmend-plan.json"
+          cargo run -p figmend-cli -- panel-style tests/golden/compliant_nature_single.pdf \
+            --profile nature --tool matplotlib -o "${RUNNER_TEMP}/panel.mplstyle"
+
+  corpus-harness:
+    name: Corpus Analyzer & ES3 JSX Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile & smoke-test corpus_harness Python scripts
+        run: |
+          PYTHONPYCACHEPREFIX="${RUNNER_TEMP}/pycache" python3 -B -m py_compile \
+            corpus_harness/analyze_corpus.py corpus_harness/generate_golden_fixtures.py
+          python3 -B corpus_harness/generate_golden_fixtures.py --verify-determinism
+          python3 -B corpus_harness/analyze_corpus.py --demo \
+            --markdown-out "${RUNNER_TEMP}/corpus_demo.md" \
+            --json-out "${RUNNER_TEMP}/corpus_demo.json"
+
+      - name: Audit ExtendScript files for strict ECMAScript 3 syntax
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import re
+
+          def strip_es3_comments_strings_and_regex(src: str, path_label: str) -> str:
+              out = []
+              i = 0
+              n = len(src)
+              prev_sig = "("
+              while i < n:
+                  ch = src[i]
+                  nxt = src[i + 1] if i + 1 < n else ""
+                  if ch == "/" and nxt == "/":
+                      i += 2
+                      while i < n and src[i] != "\n":
+                          i += 1
+                      continue
+                  if ch == "/" and nxt == "*":
+                      i += 2
+                      while i + 1 < n and not (src[i] == "*" and src[i + 1] == "/"):
+                          if src[i] == "\n":
+                              out.append("\n")
+                          i += 1
+                      i += 2
+                      continue
+                  if ch in ("'", '"'):
+                      quote = ch
+                      out.append(quote)
+                      i += 1
+                      while i < n:
+                          c = src[i]
+                          if c == "\\":
+                              i += 2
+                              continue
+                          if c == quote:
+                              out.append(quote)
+                              i += 1
+                              break
+                          if c == "\n":
+                              out.append("\n")
+                          else:
+                              out.append(" ")
+                          i += 1
+                      prev_sig = quote
+                      continue
+                  if ch == "/" and prev_sig in ("(", ",", "=", ":", "[", "!", "&", "|", "?", "{", ";", "\n"):
+                      out.append(" ")
+                      i += 1
+                      in_class = False
+                      while i < n:
+                          c = src[i]
+                          if c == "\\":
+                              i += 2
+                              continue
+                          if c == "[":
+                              in_class = True
+                          elif c == "]":
+                              in_class = False
+                          elif c == "/" and not in_class:
+                              i += 1
+                              while i < n and src[i].isalpha():
+                                  i += 1
+                              break
+                          i += 1
+                      prev_sig = "/"
+                      continue
+                  if ch == "`":
+                      line_no = src[:i].count("\n") + 1
+                      raise SystemExit(f"ES3 violation (template literal) in {path_label}:{line_no}")
+                  out.append(ch)
+                  if not ch.isspace():
+                      prev_sig = ch
+                  i += 1
+              return "".join(out)
+
+          for jsx_rel in ("crates/figmend-ai/src/bridge.jsx", "corpus_harness/illustrator_reference_export.jsx"):
+              src = Path(jsx_rel).read_text(encoding="utf-8")
+              stripped = strip_es3_comments_strings_and_regex(src, jsx_rel)
+              for pat, label in (
+                  (r"\blet\b", "let"),
+                  (r"\bconst\b", "const"),
+                  (r"=>", "arrow function"),
+                  (r"\bJSON\s*\.", "native JSON global"),
+                  (r",\s*[\]\}]", "trailing comma"),
+              ):
+                  m = re.search(pat, stripped)
+                  if m:
+                      line_no = stripped[:m.start()].count("\n") + 1
+                      raise SystemExit(f"ES3 violation ({label}) in {jsx_rel}:{line_no}: {m.group(0)!r}")
+          print("Strict ES3 audit passed for all ExtendScript files.")
+          PY
+
+  release-binaries:
+    name: Release Binary (${{ matrix.label }})
+    needs: [lint-and-deny, test, corpus-harness]
+    if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/V')
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: linux-x86_64
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: figmend-x86_64-unknown-linux-gnu.tar.gz
+          - label: macos-universal
+            os: macos-latest
+            target: universal-apple-darwin
+            archive: figmend-universal-apple-darwin.tar.gz
+          - label: windows-x86_64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: figmend-x86_64-pc-windows-msvc.zip
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary (${{ matrix.label }})
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ "${{ matrix.target }}" = "universal-apple-darwin" ]; then
+            rustup target add aarch64-apple-darwin x86_64-apple-darwin
+            cargo build --release --locked -p figmend-cli --target aarch64-apple-darwin
+            cargo build --release --locked -p figmend-cli --target x86_64-apple-darwin
+            lipo -create \
+              target/aarch64-apple-darwin/release/figmend \
+              target/x86_64-apple-darwin/release/figmend \
+              -output dist/figmend
+            chmod +x dist/figmend
+            tar -C dist -czf "${{ matrix.archive }}" figmend
+          elif [ "${{ matrix.os }}" = "windows-latest" ]; then
+            cargo build --release --locked -p figmend-cli --target x86_64-pc-windows-msvc
+            cp target/x86_64-pc-windows-msvc/release/figmend.exe dist/figmend.exe
+            7z a -tzip "${{ matrix.archive }}" ./dist/figmend.exe
+          else
+            cargo build --release --locked -p figmend-cli --target "${{ matrix.target }}"
+            cp "target/${{ matrix.target }}/release/figmend" dist/figmend
+            chmod +x dist/figmend
+            tar -C dist -czf "${{ matrix.archive }}" figmend
+          fi
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.archive }}

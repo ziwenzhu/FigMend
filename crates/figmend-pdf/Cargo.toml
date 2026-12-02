@@ -1,0 +1,30 @@
+[package]
+name = "figmend-pdf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure-Rust PDF/AI inspector, hayro rasterizer, LZW Predictor=2 TIFF writer, and hardened Ghostscript runner for FigMend"
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+figmend-model.workspace = true
+fontdb.workspace = true
+hayro = "0.9"
+hayro-interpret = "0.9"
+hayro-syntax = "0.9"
+image.workspace = true
+kurbo.workspace = true
+lopdf.workspace = true
+mio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tiff.workspace = true
+tokio.workspace = true
+ttf-parser = "0.25"

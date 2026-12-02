@@ -1,0 +1,14 @@
+# Text files are stored with LF and checked out with LF on every platform, so files that
+# are compared or embedded byte for byte are the same everywhere.
+* text=auto eol=lf
+
+# Figures and fonts are binary: never convert line endings in them.
+*.pdf binary
+*.ai binary
+*.png binary
+*.tif binary
+*.tiff binary
+*.jpg binary
+*.icc binary
+*.ttf binary
+*.otf binary

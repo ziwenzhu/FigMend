@@ -1,0 +1,161 @@
+name: "FigMend Figure Compliance Check"
+description: "Check scientific .ai, .pdf, and .svg figures against journal rules (Nature, Science, Cell Press, PNAS, Elsevier, JCI, Cancer Research, ...) without requiring Adobe Illustrator."
+author: "FigMend Contributors"
+
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  target:
+    description: "Path to a figure file (.ai, .pdf) or directory of figures to check."
+    required: false
+    default: "figures"
+  profile:
+    description: "Journal profile ID (nature, science, cell_press, pnas, elsevier, jci, cancer_research, custom) or custom profile ID."
+    required: false
+    default: "nature"
+  column:
+    description: "Target column width (auto, single, one_and_half, double)."
+    required: false
+    default: "auto"
+  variant:
+    description: "Journal profile variant (main, extended_data, graphical_abstract, supplementary, ...)."
+    required: false
+    default: "main"
+  artboard:
+    description: "Artboard filter ('all' or 0-based artboard index)."
+    required: false
+    default: "all"
+  format:
+    description: "Report output format (github, sarif, markdown, json)."
+    required: false
+    default: "github"
+  sarif-file:
+    description: "Output file path when format is 'sarif'."
+    required: false
+    default: "figmend-results.sarif"
+  upload-sarif:
+    description: "Upload SARIF 2.1.0 report to GitHub Code Scanning when format is 'sarif' ('true' or 'false')."
+    required: false
+    default: "false"
+  version:
+    description: "FigMend release tag (e.g., 'v1.0.0' or 'latest'), or 'source' to build from local Cargo workspace."
+    required: false
+    default: "latest"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report when format is 'sarif'."
+    value: ${{ steps.run-check.outputs.sarif_file }}
+  exit-code:
+    description: "Exit code returned by `figmend check --ci` (0 = pass/warn only, 1 = compliance failures)."
+    value: ${{ steps.run-check.outputs.exit_code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install or build figmend CLI
+      id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        BIN_DIR="${RUNNER_TEMP}/figmend-bin"
+        mkdir -p "${BIN_DIR}"
+
+        if command -v figmend >/dev/null 2>&1; then
+          echo "Using pre-installed figmend: $(command -v figmend)"
+          exit 0
+        fi
+
+        if [ "${INPUT_VERSION}" != "source" ]; then
+          case "${RUNNER_OS}-${RUNNER_ARCH}" in
+            Linux-X64)   ASSET="figmend-x86_64-unknown-linux-gnu.tar.gz" ;;
+            macOS-*)     ASSET="figmend-universal-apple-darwin.tar.gz" ;;
+            Windows-X64) ASSET="figmend-x86_64-pc-windows-msvc.zip" ;;
+            *)           ASSET="" ;;
+          esac
+
+          if [ -n "${ASSET}" ]; then
+            if [ "${INPUT_VERSION}" = "latest" ]; then
+              URL="https://github.com/${GITHUB_ACTION_REPOSITORY:-ziwenzhu/FigMend}/releases/latest/download/${ASSET}"
+            else
+              URL="https://github.com/${GITHUB_ACTION_REPOSITORY:-ziwenzhu/FigMend}/releases/download/${INPUT_VERSION}/${ASSET}"
+            fi
+            ARCHIVE="${RUNNER_TEMP}/${ASSET}"
+            if curl -fsSL "${URL}" -o "${ARCHIVE}" 2>/dev/null; then
+              case "${ASSET}" in
+                *.tar.gz) tar -xzf "${ARCHIVE}" -C "${BIN_DIR}" ;;
+                *.zip)    unzip -q "${ARCHIVE}" -d "${BIN_DIR}" ;;
+              esac
+              chmod +x "${BIN_DIR}/figmend"* 2>/dev/null || true
+              echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+              exit 0
+            fi
+          fi
+        fi
+
+        if [ -f "${ACTION_PATH}/Cargo.toml" ]; then
+          cargo build --release --locked --manifest-path "${ACTION_PATH}/Cargo.toml" -p figmend-cli
+          cp "${ACTION_PATH}/target/release/figmend"* "${BIN_DIR}/"
+          echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+        else
+          cargo install --git "https://github.com/${GITHUB_ACTION_REPOSITORY:-ziwenzhu/FigMend}" figmend-cli --locked --root "${RUNNER_TEMP}/figmend-cargo"
+          echo "${RUNNER_TEMP}/figmend-cargo/bin" >> "${GITHUB_PATH}"
+        fi
+
+    - name: Run FigMend compliance check
+      id: run-check
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_PROFILE: ${{ inputs.profile }}
+        INPUT_COLUMN: ${{ inputs.column }}
+        INPUT_VARIANT: ${{ inputs.variant }}
+        INPUT_ARTBOARD: ${{ inputs.artboard }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        set -uo pipefail
+
+        ARGS=(
+          check "${INPUT_TARGET}"
+          --profile "${INPUT_PROFILE}"
+          --column "${INPUT_COLUMN}"
+          --variant "${INPUT_VARIANT}"
+          --artboard "${INPUT_ARTBOARD}"
+          --ci
+          --format "${INPUT_FORMAT}"
+        )
+
+        set +e
+        if [ "${INPUT_FORMAT}" = "sarif" ]; then
+          figmend "${ARGS[@]}" > "${INPUT_SARIF_FILE}"
+          STATUS=$?
+          echo "sarif_file=${INPUT_SARIF_FILE}" >> "${GITHUB_OUTPUT}"
+        else
+          figmend "${ARGS[@]}"
+          STATUS=$?
+          echo "sarif_file=" >> "${GITHUB_OUTPUT}"
+        fi
+
+        figmend check "${INPUT_TARGET}" \
+          --profile "${INPUT_PROFILE}" \
+          --column "${INPUT_COLUMN}" \
+          --variant "${INPUT_VARIANT}" \
+          --artboard "${INPUT_ARTBOARD}" \
+          --format markdown >> "${GITHUB_STEP_SUMMARY}" 2>/dev/null || true
+        set -e
+
+        echo "exit_code=${STATUS}" >> "${GITHUB_OUTPUT}"
+        exit "${STATUS}"
+
+    - name: Upload SARIF report to GitHub Code Scanning
+      if: always() && inputs.format == 'sarif' && inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: figmend-${{ inputs.profile }}-${{ inputs.variant }}

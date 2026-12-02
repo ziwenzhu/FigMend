@@ -1,0 +1,25 @@
+# Cargo build outputs (including isolated per-agent target dirs)
+/target/
+crates/*/Cargo.lock
+
+# Private scientific figure corpus (never commit unpublished research data)
+/corpus/
+
+# FigMend write-once backups and VectorCraft drafts
+*.figmend-orig.ai
+*.vc-draft.ai
+
+# OS, editor, and Python notebook scratch artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.env
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Real lab figures used for local testing only (unpublished; never commit)
+/tests/ai files/

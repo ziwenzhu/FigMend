@@ -1,0 +1,27 @@
+[package]
+name = "figmend-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Adobe Illustrator ExtendScript & native OS transport bridge for FigMend"
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+figmend-model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
