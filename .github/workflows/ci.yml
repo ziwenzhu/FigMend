@@ -61,9 +61,17 @@ jobs:
       - name: Install genuine core fonts (Linux)
         if: runner.os == 'Linux'
         run: |
-          echo "ttf-mscorefonts-installer msttcorefonts/accept-mscorefonts-eula select true" | sudo debconf-set-selections
           sudo apt-get update -q
+          printf '%s\n' \
+            "ttf-mscorefonts-installer msttcorefonts/accept-mscorefonts-eula boolean true" \
+            "ttf-mscorefonts-installer ttf-mscorefonts-installer/accept-mscorefonts-eula boolean true" \
+            | sudo debconf-set-selections
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q ttf-mscorefonts-installer
+          sudo debconf-show ttf-mscorefonts-installer || true
+          if ! fc-list | grep -qi arial; then
+            sudo DEBIAN_FRONTEND=noninteractive dpkg-reconfigure -f noninteractive ttf-mscorefonts-installer
+            sudo fc-cache -f
+          fi
           fc-list | grep -i arial
 
       - name: Run full workspace unit & integration tests
