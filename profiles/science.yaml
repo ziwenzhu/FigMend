@@ -1,0 +1,112 @@
+# Science (AAAS) figure compliance profile
+#
+# Values marked [Science] were read on 2026-11-24 from copies of the two pages below, saved
+# that day by the project owner (the site refuses automated access):
+#   https://www.science.org/content/page/instructions-preparing-initial-manuscript
+#   https://www.science.org/content/page/instructions-preparing-revised-manuscript
+# Values marked [tool] are FigMend defaults those pages do not state; they are not Science
+# requirements.
+
+id: science
+name: "Science (AAAS)"
+source_url: "https://www.science.org/content/page/instructions-preparing-initial-manuscript"
+last_verified: "2026-11-24"
+
+# [Science] "The width of figures, when printed, will usually be 5.7 cm (1 column), 12.1 cm
+# (2 columns), or 18.4 cm (3 columns)". Bar graphs, simple line graphs and gels "may be
+# reduced to a smaller width", hence `allow_narrower`.
+widths_mm:
+  single: 57
+  one_and_half: 121
+  double: 184
+  allow_narrower: true
+
+# [tool] no maximum height is stated; files are formatted for US letter paper.
+max_height_mm: 230
+
+fonts:
+  # [Science] "Use a sans-serif font whenever possible (Helvetica is preferred)". Arial is
+  # the [tool] sans-serif alternative. "Avoid Symbol fonts if possible."
+  allowed:
+    - Helvetica
+    - Arial
+  # [Science] lettering "about 7 points (2.5 mm) high, and not smaller than 5 points".
+  # [tool] the 8 pt ceiling; Science only says to avoid wide variation in type size.
+  size_pt:
+    min: 5
+    max: 8
+  # [Science] "Use capital letters for part labels ... These should be 10 pt and bold in the
+  # final figure."
+  panel_label:
+    size_pt: 10
+    weight: bold
+    case: upper
+    style: "A"
+
+lines:
+  # [Science] "Line widths ... minimum of 0.5 point at the final reduced size".
+  min_width_pt: 0.5
+
+raster:
+  # [Science] line art that is not vector "at least 300 dots per inch (dpi), preferably
+  # higher, at final size"; grayscale and colour images "a minimum resolution of 300 dpi".
+  min_dpi:
+    photo: 300
+    line_art: 300
+    combination: 300
+  min_effects_dpi: 300
+
+color:
+  # [tool] the pages do not name a colour mode.
+  mode: RGB
+  allow_cmyk: true
+  # [Science] "Avoid using red and green together". [tool] the threshold.
+  min_cvd_delta_e: 5.0
+
+# [Science] revised figures, in preferred order: PDF, EPS or AI for vector work; TIFF for
+# raster. Word and PowerPoint files are refused. [tool] the size limit.
+formats:
+  preferred:
+    - pdf
+    - eps
+    - ai
+  raster:
+    - tiff
+  max_file_size_mb: 30
+
+# [tool] the pages say nothing about outlined text or font embedding.
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+variants:
+  # [Science] supplementary figures "should meet the same standards as main-paper figures"
+  # and go into one .docx or PDF file of at most 50 MB.
+  supplementary:
+    formats:
+      preferred:
+        - pdf
+      raster:
+        - tiff
+      max_file_size_mb: 50
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: journal }
+  max_height: { source: tool }
+  fonts_allowed: { source: journal, recommended: true }
+  font_size: { source: journal }
+  panel_label: { source: journal }
+  line_width_min: { source: journal }
+  raster_dpi: { source: journal }
+  effects_dpi: { source: tool }
+  color_mode: { source: tool }
+  color_vision: { source: journal }
+  text_outlines: { source: tool }
+  fonts_embedded: { source: tool }

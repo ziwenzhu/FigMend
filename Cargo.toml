@@ -1,0 +1,79 @@
+[workspace]
+members = [
+    "crates/figmend-model",
+    "crates/figmend-rules",
+    "crates/figmend-plan",
+    "crates/figmend-svg",
+    "crates/figmend-pdf",
+    "crates/figmend-vc",
+    "crates/figmend-ai",
+    "crates/figmend-core",
+    "crates/figmend-mcp",
+    "crates/figmend-cli",
+]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/ziwenzhu/FigMend"
+description = "MCP server and CLI for journal-compliant scientific figures and AI-SVG cleanup"
+
+[workspace.lints.clippy]
+print_stdout = "deny"
+
+[workspace.dependencies]
+ahash = "0.8"
+base64 = "0.22"
+blake3 = { version = "1.8", default-features = false, features = ["std", "pure"] }
+clap = { version = "4.6", default-features = false, features = ["std", "help", "usage", "error-context", "suggestions", "derive", "env"] }
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+figmend-ai = { path = "crates/figmend-ai" }
+figmend-cli = { path = "crates/figmend-cli" }
+figmend-core = { path = "crates/figmend-core" }
+figmend-mcp = { path = "crates/figmend-mcp" }
+figmend-model = { path = "crates/figmend-model" }
+figmend-pdf = { path = "crates/figmend-pdf" }
+figmend-plan = { path = "crates/figmend-plan" }
+figmend-rules = { path = "crates/figmend-rules" }
+figmend-svg = { path = "crates/figmend-svg" }
+figmend-vc = { path = "crates/figmend-vc" }
+fontdb = "0.23"
+image = { version = "0.25", default-features = false, features = ["png", "tiff", "jpeg", "gif", "webp"] }
+image-compare = "0.4"
+kurbo = "0.11"
+lopdf = { version = "0.42", default-features = false, features = ["rayon"] }
+mio = "1.0"
+palette = { version = "0.7", default-features = false, features = ["std", "approx"] }
+png = "0.18"
+rayon = "1.12"
+schemars = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde-saphyr = "0.0"
+serde_json = "1.0"
+tempfile = "3.14"
+thiserror = "2.0"
+tiff = "0.11"
+tiny-skia = "0.11"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros", "sync", "io-std", "io-util", "time", "process"] }
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+incremental = false
+
+[profile.test]
+incremental = false
+
+[profile.dev.package.moxcms]
+opt-level = 2
+debug = false
+
+[profile.dev.package.hayro]
+opt-level = 2
+debug = false

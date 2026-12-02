@@ -1,0 +1,762 @@
+{
+  "encoding": "AdobeSymbol",
+  "description": "Adobe Symbol single-byte (0x20..0xFE) and TrueType PUA (0xF020..0xF0FE) to canonical Unicode map",
+  "mappings": {
+    "0x20": {
+      "unicode": "U+0020",
+      "char": " "
+    },
+    "0x21": {
+      "unicode": "U+0021",
+      "char": "!"
+    },
+    "0x22": {
+      "unicode": "U+2200",
+      "char": "∀"
+    },
+    "0x23": {
+      "unicode": "U+0023",
+      "char": "#"
+    },
+    "0x24": {
+      "unicode": "U+2203",
+      "char": "∃"
+    },
+    "0x25": {
+      "unicode": "U+0025",
+      "char": "%"
+    },
+    "0x26": {
+      "unicode": "U+0026",
+      "char": "&"
+    },
+    "0x27": {
+      "unicode": "U+220B",
+      "char": "∋"
+    },
+    "0x28": {
+      "unicode": "U+0028",
+      "char": "("
+    },
+    "0x29": {
+      "unicode": "U+0029",
+      "char": ")"
+    },
+    "0x2A": {
+      "unicode": "U+2217",
+      "char": "∗"
+    },
+    "0x2B": {
+      "unicode": "U+002B",
+      "char": "+"
+    },
+    "0x2C": {
+      "unicode": "U+002C",
+      "char": ","
+    },
+    "0x2D": {
+      "unicode": "U+2212",
+      "char": "−"
+    },
+    "0x2E": {
+      "unicode": "U+002E",
+      "char": "."
+    },
+    "0x2F": {
+      "unicode": "U+002F",
+      "char": "/"
+    },
+    "0x30": {
+      "unicode": "U+0030",
+      "char": "0"
+    },
+    "0x31": {
+      "unicode": "U+0031",
+      "char": "1"
+    },
+    "0x32": {
+      "unicode": "U+0032",
+      "char": "2"
+    },
+    "0x33": {
+      "unicode": "U+0033",
+      "char": "3"
+    },
+    "0x34": {
+      "unicode": "U+0034",
+      "char": "4"
+    },
+    "0x35": {
+      "unicode": "U+0035",
+      "char": "5"
+    },
+    "0x36": {
+      "unicode": "U+0036",
+      "char": "6"
+    },
+    "0x37": {
+      "unicode": "U+0037",
+      "char": "7"
+    },
+    "0x38": {
+      "unicode": "U+0038",
+      "char": "8"
+    },
+    "0x39": {
+      "unicode": "U+0039",
+      "char": "9"
+    },
+    "0x3A": {
+      "unicode": "U+003A",
+      "char": ":"
+    },
+    "0x3B": {
+      "unicode": "U+003B",
+      "char": ";"
+    },
+    "0x3C": {
+      "unicode": "U+003C",
+      "char": "<"
+    },
+    "0x3D": {
+      "unicode": "U+003D",
+      "char": "="
+    },
+    "0x3E": {
+      "unicode": "U+003E",
+      "char": ">"
+    },
+    "0x3F": {
+      "unicode": "U+003F",
+      "char": "?"
+    },
+    "0x40": {
+      "unicode": "U+2245",
+      "char": "≅"
+    },
+    "0x41": {
+      "unicode": "U+0391",
+      "char": "Α"
+    },
+    "0x42": {
+      "unicode": "U+0392",
+      "char": "Β"
+    },
+    "0x43": {
+      "unicode": "U+03A7",
+      "char": "Χ"
+    },
+    "0x44": {
+      "unicode": "U+0394",
+      "char": "Δ"
+    },
+    "0x45": {
+      "unicode": "U+0395",
+      "char": "Ε"
+    },
+    "0x46": {
+      "unicode": "U+03A6",
+      "char": "Φ"
+    },
+    "0x47": {
+      "unicode": "U+0393",
+      "char": "Γ"
+    },
+    "0x48": {
+      "unicode": "U+0397",
+      "char": "Η"
+    },
+    "0x49": {
+      "unicode": "U+0399",
+      "char": "Ι"
+    },
+    "0x4A": {
+      "unicode": "U+03D1",
+      "char": "ϑ"
+    },
+    "0x4B": {
+      "unicode": "U+039A",
+      "char": "Κ"
+    },
+    "0x4C": {
+      "unicode": "U+039B",
+      "char": "Λ"
+    },
+    "0x4D": {
+      "unicode": "U+039C",
+      "char": "Μ"
+    },
+    "0x4E": {
+      "unicode": "U+039D",
+      "char": "Ν"
+    },
+    "0x4F": {
+      "unicode": "U+039F",
+      "char": "Ο"
+    },
+    "0x50": {
+      "unicode": "U+03A0",
+      "char": "Π"
+    },
+    "0x51": {
+      "unicode": "U+0398",
+      "char": "Θ"
+    },
+    "0x52": {
+      "unicode": "U+03A1",
+      "char": "Ρ"
+    },
+    "0x53": {
+      "unicode": "U+03A3",
+      "char": "Σ"
+    },
+    "0x54": {
+      "unicode": "U+03A4",
+      "char": "Τ"
+    },
+    "0x55": {
+      "unicode": "U+03A5",
+      "char": "Υ"
+    },
+    "0x56": {
+      "unicode": "U+03C2",
+      "char": "ς"
+    },
+    "0x57": {
+      "unicode": "U+03A9",
+      "char": "Ω"
+    },
+    "0x58": {
+      "unicode": "U+039E",
+      "char": "Ξ"
+    },
+    "0x59": {
+      "unicode": "U+03A8",
+      "char": "Ψ"
+    },
+    "0x5A": {
+      "unicode": "U+0396",
+      "char": "Ζ"
+    },
+    "0x5B": {
+      "unicode": "U+005B",
+      "char": "["
+    },
+    "0x5C": {
+      "unicode": "U+2234",
+      "char": "∴"
+    },
+    "0x5D": {
+      "unicode": "U+005D",
+      "char": "]"
+    },
+    "0x5E": {
+      "unicode": "U+22A5",
+      "char": "⊥"
+    },
+    "0x5F": {
+      "unicode": "U+005F",
+      "char": "_"
+    },
+    "0x60": {
+      "unicode": "U+203E",
+      "char": "‾"
+    },
+    "0x61": {
+      "unicode": "U+03B1",
+      "char": "α"
+    },
+    "0x62": {
+      "unicode": "U+03B2",
+      "char": "β"
+    },
+    "0x63": {
+      "unicode": "U+03C7",
+      "char": "χ"
+    },
+    "0x64": {
+      "unicode": "U+03B4",
+      "char": "δ"
+    },
+    "0x65": {
+      "unicode": "U+03B5",
+      "char": "ε"
+    },
+    "0x66": {
+      "unicode": "U+03C6",
+      "char": "φ"
+    },
+    "0x67": {
+      "unicode": "U+03B3",
+      "char": "γ"
+    },
+    "0x68": {
+      "unicode": "U+03B7",
+      "char": "η"
+    },
+    "0x69": {
+      "unicode": "U+03B9",
+      "char": "ι"
+    },
+    "0x6A": {
+      "unicode": "U+03D5",
+      "char": "ϕ"
+    },
+    "0x6B": {
+      "unicode": "U+03BA",
+      "char": "κ"
+    },
+    "0x6C": {
+      "unicode": "U+03BB",
+      "char": "λ"
+    },
+    "0x6D": {
+      "unicode": "U+03BC",
+      "char": "μ"
+    },
+    "0x6E": {
+      "unicode": "U+03BD",
+      "char": "ν"
+    },
+    "0x6F": {
+      "unicode": "U+03BF",
+      "char": "ο"
+    },
+    "0x70": {
+      "unicode": "U+03C0",
+      "char": "π"
+    },
+    "0x71": {
+      "unicode": "U+03B8",
+      "char": "θ"
+    },
+    "0x72": {
+      "unicode": "U+03C1",
+      "char": "ρ"
+    },
+    "0x73": {
+      "unicode": "U+03C3",
+      "char": "σ"
+    },
+    "0x74": {
+      "unicode": "U+03C4",
+      "char": "τ"
+    },
+    "0x75": {
+      "unicode": "U+03C5",
+      "char": "υ"
+    },
+    "0x76": {
+      "unicode": "U+03D6",
+      "char": "ϖ"
+    },
+    "0x77": {
+      "unicode": "U+03C9",
+      "char": "ω"
+    },
+    "0x78": {
+      "unicode": "U+03BE",
+      "char": "ξ"
+    },
+    "0x79": {
+      "unicode": "U+03C8",
+      "char": "ψ"
+    },
+    "0x7A": {
+      "unicode": "U+03B6",
+      "char": "ζ"
+    },
+    "0x7B": {
+      "unicode": "U+007B",
+      "char": "{"
+    },
+    "0x7C": {
+      "unicode": "U+007C",
+      "char": "|"
+    },
+    "0x7D": {
+      "unicode": "U+007D",
+      "char": "}"
+    },
+    "0x7E": {
+      "unicode": "U+223C",
+      "char": "∼"
+    },
+    "0xA0": {
+      "unicode": "U+20AC",
+      "char": "€"
+    },
+    "0xA1": {
+      "unicode": "U+03D2",
+      "char": "ϒ"
+    },
+    "0xA2": {
+      "unicode": "U+2032",
+      "char": "′"
+    },
+    "0xA3": {
+      "unicode": "U+2264",
+      "char": "≤"
+    },
+    "0xA4": {
+      "unicode": "U+2044",
+      "char": "⁄"
+    },
+    "0xA5": {
+      "unicode": "U+221E",
+      "char": "∞"
+    },
+    "0xA6": {
+      "unicode": "U+0192",
+      "char": "ƒ"
+    },
+    "0xA7": {
+      "unicode": "U+2663",
+      "char": "♣"
+    },
+    "0xA8": {
+      "unicode": "U+2666",
+      "char": "♦"
+    },
+    "0xA9": {
+      "unicode": "U+2665",
+      "char": "♥"
+    },
+    "0xAA": {
+      "unicode": "U+2660",
+      "char": "♠"
+    },
+    "0xAB": {
+      "unicode": "U+2194",
+      "char": "↔"
+    },
+    "0xAC": {
+      "unicode": "U+2190",
+      "char": "←"
+    },
+    "0xAD": {
+      "unicode": "U+2191",
+      "char": "↑"
+    },
+    "0xAE": {
+      "unicode": "U+2192",
+      "char": "→"
+    },
+    "0xAF": {
+      "unicode": "U+2193",
+      "char": "↓"
+    },
+    "0xB0": {
+      "unicode": "U+00B0",
+      "char": "°"
+    },
+    "0xB1": {
+      "unicode": "U+00B1",
+      "char": "±"
+    },
+    "0xB2": {
+      "unicode": "U+2033",
+      "char": "″"
+    },
+    "0xB3": {
+      "unicode": "U+2265",
+      "char": "≥"
+    },
+    "0xB4": {
+      "unicode": "U+00D7",
+      "char": "×"
+    },
+    "0xB5": {
+      "unicode": "U+221D",
+      "char": "∝"
+    },
+    "0xB6": {
+      "unicode": "U+2202",
+      "char": "∂"
+    },
+    "0xB7": {
+      "unicode": "U+2022",
+      "char": "•"
+    },
+    "0xB8": {
+      "unicode": "U+00F7",
+      "char": "÷"
+    },
+    "0xB9": {
+      "unicode": "U+2260",
+      "char": "≠"
+    },
+    "0xBA": {
+      "unicode": "U+2261",
+      "char": "≡"
+    },
+    "0xBB": {
+      "unicode": "U+2248",
+      "char": "≈"
+    },
+    "0xBC": {
+      "unicode": "U+2026",
+      "char": "…"
+    },
+    "0xBD": {
+      "unicode": "U+23D0",
+      "char": "⏐"
+    },
+    "0xBE": {
+      "unicode": "U+23AF",
+      "char": "⎯"
+    },
+    "0xBF": {
+      "unicode": "U+21B5",
+      "char": "↵"
+    },
+    "0xC0": {
+      "unicode": "U+2135",
+      "char": "ℵ"
+    },
+    "0xC1": {
+      "unicode": "U+2111",
+      "char": "ℑ"
+    },
+    "0xC2": {
+      "unicode": "U+211C",
+      "char": "ℜ"
+    },
+    "0xC3": {
+      "unicode": "U+2118",
+      "char": "℘"
+    },
+    "0xC4": {
+      "unicode": "U+2297",
+      "char": "⊗"
+    },
+    "0xC5": {
+      "unicode": "U+2295",
+      "char": "⊕"
+    },
+    "0xC6": {
+      "unicode": "U+2205",
+      "char": "∅"
+    },
+    "0xC7": {
+      "unicode": "U+2229",
+      "char": "∩"
+    },
+    "0xC8": {
+      "unicode": "U+222A",
+      "char": "∪"
+    },
+    "0xC9": {
+      "unicode": "U+2283",
+      "char": "⊃"
+    },
+    "0xCA": {
+      "unicode": "U+2287",
+      "char": "⊇"
+    },
+    "0xCB": {
+      "unicode": "U+2284",
+      "char": "⊄"
+    },
+    "0xCC": {
+      "unicode": "U+2282",
+      "char": "⊂"
+    },
+    "0xCD": {
+      "unicode": "U+2286",
+      "char": "⊆"
+    },
+    "0xCE": {
+      "unicode": "U+2208",
+      "char": "∈"
+    },
+    "0xCF": {
+      "unicode": "U+2209",
+      "char": "∉"
+    },
+    "0xD0": {
+      "unicode": "U+2220",
+      "char": "∠"
+    },
+    "0xD1": {
+      "unicode": "U+2207",
+      "char": "∇"
+    },
+    "0xD2": {
+      "unicode": "U+00AE",
+      "char": "®"
+    },
+    "0xD3": {
+      "unicode": "U+00A9",
+      "char": "©"
+    },
+    "0xD4": {
+      "unicode": "U+2122",
+      "char": "™"
+    },
+    "0xD5": {
+      "unicode": "U+220F",
+      "char": "∏"
+    },
+    "0xD6": {
+      "unicode": "U+221A",
+      "char": "√"
+    },
+    "0xD7": {
+      "unicode": "U+22C5",
+      "char": "⋅"
+    },
+    "0xD8": {
+      "unicode": "U+00AC",
+      "char": "¬"
+    },
+    "0xD9": {
+      "unicode": "U+2227",
+      "char": "∧"
+    },
+    "0xDA": {
+      "unicode": "U+2228",
+      "char": "∨"
+    },
+    "0xDB": {
+      "unicode": "U+21D4",
+      "char": "⇔"
+    },
+    "0xDC": {
+      "unicode": "U+21D0",
+      "char": "⇐"
+    },
+    "0xDD": {
+      "unicode": "U+21D1",
+      "char": "⇑"
+    },
+    "0xDE": {
+      "unicode": "U+21D2",
+      "char": "⇒"
+    },
+    "0xDF": {
+      "unicode": "U+21D3",
+      "char": "⇓"
+    },
+    "0xE0": {
+      "unicode": "U+25CA",
+      "char": "◊"
+    },
+    "0xE1": {
+      "unicode": "U+27E8",
+      "char": "⟨"
+    },
+    "0xE2": {
+      "unicode": "U+00AE",
+      "char": "®"
+    },
+    "0xE3": {
+      "unicode": "U+00A9",
+      "char": "©"
+    },
+    "0xE4": {
+      "unicode": "U+2122",
+      "char": "™"
+    },
+    "0xE5": {
+      "unicode": "U+2211",
+      "char": "∑"
+    },
+    "0xE6": {
+      "unicode": "U+239B",
+      "char": "⎛"
+    },
+    "0xE7": {
+      "unicode": "U+239C",
+      "char": "⎜"
+    },
+    "0xE8": {
+      "unicode": "U+239D",
+      "char": "⎝"
+    },
+    "0xE9": {
+      "unicode": "U+23A1",
+      "char": "⎡"
+    },
+    "0xEA": {
+      "unicode": "U+23A2",
+      "char": "⎢"
+    },
+    "0xEB": {
+      "unicode": "U+23A3",
+      "char": "⎣"
+    },
+    "0xEC": {
+      "unicode": "U+23A7",
+      "char": "⎧"
+    },
+    "0xED": {
+      "unicode": "U+23A8",
+      "char": "⎨"
+    },
+    "0xEE": {
+      "unicode": "U+23A9",
+      "char": "⎩"
+    },
+    "0xEF": {
+      "unicode": "U+23AA",
+      "char": "⎪"
+    },
+    "0xF1": {
+      "unicode": "U+27E9",
+      "char": "⟩"
+    },
+    "0xF2": {
+      "unicode": "U+222B",
+      "char": "∫"
+    },
+    "0xF3": {
+      "unicode": "U+2320",
+      "char": "⌠"
+    },
+    "0xF4": {
+      "unicode": "U+23AE",
+      "char": "⎮"
+    },
+    "0xF5": {
+      "unicode": "U+2321",
+      "char": "⌡"
+    },
+    "0xF6": {
+      "unicode": "U+239E",
+      "char": "⎞"
+    },
+    "0xF7": {
+      "unicode": "U+239F",
+      "char": "⎟"
+    },
+    "0xF8": {
+      "unicode": "U+23A0",
+      "char": "⎠"
+    },
+    "0xF9": {
+      "unicode": "U+23A4",
+      "char": "⎤"
+    },
+    "0xFA": {
+      "unicode": "U+23A5",
+      "char": "⎥"
+    },
+    "0xFB": {
+      "unicode": "U+23A6",
+      "char": "⎦"
+    },
+    "0xFC": {
+      "unicode": "U+23AB",
+      "char": "⎫"
+    },
+    "0xFD": {
+      "unicode": "U+23AC",
+      "char": "⎬"
+    },
+    "0xFE": {
+      "unicode": "U+23AD",
+      "char": "⎭"
+    }
+  }
+}

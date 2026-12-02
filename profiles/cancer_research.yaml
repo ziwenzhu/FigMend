@@ -1,0 +1,96 @@
+# Cancer Research (AACR) figure compliance profile
+#
+# Values marked [summary] were taken on 2026-11-24 from a third-party summary of the journal's
+# guidelines (the `cancer-research-figure-guide` skill by HITS, file dated 2026-11-04), supplied
+# by the project owner. Nothing here has been checked against the AACR page at `source_url`,
+# so `last_verified` stays "unverified". Values marked [tool] are FigMend defaults the summary
+# does not state.
+#
+# Not checked by FigMend: the limit of 7 figures plus tables per Research Article, replicate
+# counts in legends, and the hierarchical sub-panel labels (Ai, Aii, Bi). Only the capital
+# letters A, B, C are treated as panel labels.
+
+id: cancer_research
+name: "Cancer Research (AACR)"
+source_url: "https://aacrjournals.org/pages/article-style-and-format"
+last_verified: "unverified"
+
+# [tool] The summary gives no widths, only "each figure must fit on a single printed page",
+# so any width in a generous range passes.
+widths_mm:
+  single: 80
+  double: 180
+  any_width_in_range: true
+
+# [tool] printable height of a Letter page.
+max_height_mm: 240
+
+fonts:
+  # [summary] Arial, Helvetica or Times New Roman.
+  allowed:
+    - Arial
+    - Helvetica
+    - "Times New Roman"
+    - Times
+  # [summary] figure text 8-12 pt.
+  size_pt:
+    min: 8
+    max: 12
+  # [summary] capital letters, no boxes, no periods. [tool] size and weight.
+  panel_label:
+    size_pt: 12
+    weight: bold
+    case: upper
+    style: "A"
+
+lines:
+  # [tool] no line weight in the summary.
+  min_width_pt: 0.5
+
+raster:
+  # [summary] line art 1,200 DPI, halftone/colour 300 DPI, combination 600-900 DPI.
+  min_dpi:
+    photo: 300
+    line_art: 1200
+    combination: 600
+  min_effects_dpi: 600
+
+color:
+  # [summary] no mandate; RGB recommended.
+  mode: RGB
+  allow_cmyk: true
+  # [tool]
+  min_cvd_delta_e: 5.0
+
+# [summary] EPS, TIFF, AI, PSD, PNG and PS accepted; PDF is not listed. [tool] size limit.
+formats:
+  preferred:
+    - eps
+    - ai
+    - tiff
+  raster:
+    - tiff
+    - png
+  max_file_size_mb: 30
+
+# [tool] the summary says nothing about outlined text or font embedding.
+rules:
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: tool }
+  max_height: { source: tool }
+  fonts_allowed: { source: summary }
+  font_size: { source: summary }
+  panel_label: { source: tool }
+  line_width_min: { source: tool }
+  raster_dpi: { source: summary }
+  effects_dpi: { source: tool }
+  color_mode: { source: summary }
+  color_vision: { source: tool }

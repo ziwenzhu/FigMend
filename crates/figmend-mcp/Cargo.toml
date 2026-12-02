@@ -1,0 +1,36 @@
+[package]
+name = "figmend-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "MCP stdio JSON-RPC 2.0 server adapter, MCP Resources, supersampled preview downscaler, and tiny-skia diagnostic callout overlays for FigMend"
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+blake3.workspace = true
+figmend-ai.workspace = true
+figmend-core.workspace = true
+figmend-model.workspace = true
+figmend-plan.workspace = true
+figmend-rules.workspace = true
+figmend-svg.workspace = true
+image.workspace = true
+image-compare.workspace = true
+mio.workspace = true
+png.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tiny-skia.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+figmend-pdf.workspace = true
+figmend-vc.workspace = true

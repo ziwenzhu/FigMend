@@ -1,0 +1,143 @@
+# Cell Press figure compliance profile
+#
+# Values marked [Cell] were read on 2026-11-24 from a copy of the Cell Press figure
+# guidelines at `source_url`, saved that day by the project owner (the site refuses automated
+# access). They are the "figure requirements for production" (accepted papers), not the
+# looser rules for initial submission. Values marked [tool] are FigMend defaults the page
+# does not state.
+
+id: cell_press
+name: "Cell Press"
+source_url: "https://www.cell.com/information-for-authors/figure-guidelines"
+last_verified: "2026-11-24"
+
+# [Cell] two-column formats (research articles, reviews): 8.5 cm, 11.4 cm, 17.4 cm.
+# Three-column formats (previews, commentaries) use 5.5 / 11.4 / 17.4 cm and STAR Protocols
+# 13.4 / 17.2 cm: make a custom profile for those.
+widths_mm:
+  single: 85
+  one_and_half: 114
+  double: 174
+
+# [Cell] "We recommend that figures be a maximum of 6.5 x 8 in (16.5 x 20 cm)". This is a
+# recommendation, so the legend fits under the figure; the hard rule is one page.
+max_height_mm: 200
+
+fonts:
+  # [Cell] "Always embed fonts, and use only Arial fonts".
+  allowed:
+    - Arial
+  # [Cell] "Text should be about 6-8 pt at the desired print size".
+  size_pt:
+    min: 6
+    max: 8
+  # [Cell] "Different panels should be labeled with capital letters". [tool] size and weight.
+  panel_label:
+    size_pt: 8
+    weight: bold
+    case: upper
+    style: "A"
+
+lines:
+  # [Cell] "Line weights or stroke widths should be in the 0.5-1.5 pt range".
+  min_width_pt: 0.5
+  max_width_pt: 1.5
+
+raster:
+  # [Cell] colour or grayscale at least 300 dpi, black and white at least 500 dpi, line art
+  # at least 1,000 dpi at the desired print size.
+  min_dpi:
+    photo: 300
+    line_art: 1000
+    combination: 500
+  min_effects_dpi: 500
+
+color:
+  # [Cell] "If used, color should be encoded as RGB".
+  mode: RGB
+  allow_cmyk: false
+  # [Cell] "red and green should not be used together". [tool] the threshold.
+  min_cvd_delta_e: 5.0
+  # [Cell] "Gray fills should be kept at least 20% different from other fills and no lighter
+  # than 10% or darker than 80%".
+  gray_fills:
+    lightest_pct: 10
+    darkest_pct: 80
+    min_difference_pct: 20
+
+# [Cell] "TIFF and PDF are the preferred formats"; EPS, JPEG, PSD, PNG and CDX are also
+# accepted. AI is only for Leading Edge figures in Cell. "Each individual figure file should
+# be no more than 20 MB."
+formats:
+  preferred:
+    - pdf
+    - tiff
+    - eps
+  raster:
+    - tiff
+    - jpg
+    - png
+  max_file_size_mb: 20
+
+# [Cell] fonts embedded. [tool] the other rules.
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+variants:
+  # [Cell] "a single-panel, square image"; the size is on a separate graphical-abstract page
+  # that was not checked, so the dimensions and limits below are [tool] and unconfirmed.
+  graphical_abstract:
+    widths_mm:
+      single: 132
+      one_and_half: 132
+      double: 132
+    max_height_mm: 132
+    fonts:
+      allowed:
+        - Arial
+      size_pt:
+        min: 8
+        max: 12
+      panel_label:
+        size_pt: 10
+        weight: bold
+        case: upper
+        style: "A"
+    formats:
+      preferred:
+        - pdf
+        - tiff
+        - eps
+      raster:
+        - tiff
+      max_file_size_mb: 10
+    rules:
+      - no_text_outlines
+      - fonts_embedded
+      - no_type3_fonts
+      - colorblind_safe
+      - true_minus_sign
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: journal }
+  max_height: { source: journal, recommended: true }
+  fonts_allowed: { source: journal }
+  font_size: { source: journal }
+  panel_label: { source: tool }
+  line_width_min: { source: journal }
+  line_width_max: { source: journal, recommended: true }
+  raster_dpi: { source: journal }
+  effects_dpi: { source: tool }
+  color_mode: { source: journal }
+  color_vision: { source: journal }
+  gray_fills: { source: journal, recommended: true }
+  text_outlines: { source: tool }
+  fonts_embedded: { source: journal }

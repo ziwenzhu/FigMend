@@ -1,0 +1,22 @@
+[package]
+name = "figmend-plan"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Backend-neutral fix planner, inverse-op undo, cross-engine Locator resolver, Matplotlib/ggplot2/Prism style generators, and semantic figure diff"
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+figmend-model.workspace = true
+figmend-rules.workspace = true
+palette.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true

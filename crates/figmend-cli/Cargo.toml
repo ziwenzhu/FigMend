@@ -1,0 +1,45 @@
+[package]
+name = "figmend-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Single-binary CLI and MCP stdio server for journal-compliant scientific figures and AI-SVG cleanup"
+
+[lints]
+workspace = true
+
+[lib]
+name = "figmend_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "figmend"
+path = "src/main.rs"
+
+[[bench]]
+name = "core_benches"
+harness = false
+
+[dependencies]
+clap.workspace = true
+figmend-core.workspace = true
+figmend-mcp.workspace = true
+figmend-model.workspace = true
+figmend-pdf.workspace = true
+figmend-plan.workspace = true
+figmend-rules.workspace = true
+figmend-svg.workspace = true
+figmend-vc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+blake3.workspace = true
+criterion.workspace = true
+image.workspace = true
+tempfile.workspace = true
+tiff.workspace = true

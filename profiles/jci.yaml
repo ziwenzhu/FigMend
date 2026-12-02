@@ -1,0 +1,95 @@
+# JCI (Journal of Clinical Investigation) figure compliance profile
+#
+# Values marked [JCI] were read from the JCI figure guidelines at `source_url` on 2026-11-23.
+# Values marked [tool] are FigMend defaults that the JCI page does not state; they are not
+# JCI requirements.
+
+id: jci
+name: "JCI (Journal of Clinical Investigation)"
+source_url: "https://www.jci.org/kiosks/publish/figures"
+last_verified: "2026-11-23"
+
+# [JCI] "Width of complete figure: 9-18 cm (3.5-7.1 in.)" - a range, not fixed columns.
+widths_mm:
+  single: 90
+  double: 180
+  any_width_in_range: true
+
+# [JCI] "Maximum height of complete figure along with its legend: 3/4 page (17.25 cm)".
+# The legend counts toward this, so the figure itself must be shorter.
+max_height_mm: 172.5
+
+fonts:
+  # [JCI] "Font: 6-8 pt Helvetica or Arial; regular or roman"
+  allowed:
+    - Helvetica
+    - Arial
+  size_pt:
+    min: 6
+    max: 8
+  # [JCI] "Figure parts are labeled with uppercase letters in roman type (A, B, C, etc.)";
+  # bold text is listed under elements to avoid. No separate label size is given, so the
+  # top of the 6-8 pt range is used.
+  panel_label:
+    size_pt: 8
+    weight: normal
+    italic: false
+    case: upper
+    style: "A"
+
+lines:
+  # [tool] JCI states no minimum line weight.
+  min_width_pt: 0.25
+
+raster:
+  # [JCI] "Resolution (all images): 600 pixels per inch (ppi)"
+  min_dpi:
+    photo: 600
+    line_art: 600
+    combination: 600
+  min_effects_dpi: 600
+
+color:
+  # [JCI] "Mode for color images: RGB"
+  mode: RGB
+  allow_cmyk: false
+  # [tool] threshold; JCI says to avoid "Pairing red and green in graphs".
+  min_cvd_delta_e: 5.0
+
+# [JCI] "TIFF ... is preferred; PowerPoint, high-resolution PDF, EPS, and Illustrator files
+# are acceptable"; "Do not submit JPEG files". No file size limit is stated ([tool] 30 MB).
+formats:
+  preferred:
+    - tiff
+    - pdf
+    - eps
+    - ai
+  raster:
+    - tiff
+  max_file_size_mb: 30
+  refused:
+    - jpg
+    - jpeg
+
+# [tool] JCI's page says nothing about outlined text or font embedding, so those rules are
+# not enabled here.
+rules:
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: journal }
+  max_height: { source: journal }
+  fonts_allowed: { source: journal }
+  font_size: { source: journal }
+  panel_label: { source: journal }
+  line_width_min: { source: tool }
+  raster_dpi: { source: journal }
+  effects_dpi: { source: tool }
+  color_mode: { source: journal }
+  color_vision: { source: tool }

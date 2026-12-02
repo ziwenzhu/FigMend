@@ -1,0 +1,114 @@
+# Nature (Springer Nature) figure compliance profile
+#
+# Values marked [Nature] were read from the Nature Portfolio research figure guide on
+# 2026-11-23 (https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/
+# and .../figures/building-and-exporting-figure-panels/). Values marked [tool] are FigMend
+# defaults that those pages do not state; they are not Nature requirements.
+
+id: nature
+name: "Nature (Springer Nature)"
+source_url: "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/"
+last_verified: "2026-11-23"
+
+# [Nature] "89 mm (single column)", "183 mm (double column)".
+# [tool] 120 mm for 1.5 columns is widely used for Nature but is not on the pages checked.
+widths_mm:
+  single: 89
+  one_and_half: 120
+  double: 183
+
+# [Nature] "The maximum height for a Nature figure is 170 mm, to allow space for the figure
+# legend to fit underneath."
+max_height_mm: 170
+
+fonts:
+  # [Nature] "Standard fonts (e.g. Arial or Helvetica)"; "Use Symbol font for glyphs and the
+  # Greek alphabet"; amino acid sequences "in Courier (or other monospaced) font".
+  allowed:
+    - Arial
+    - Helvetica
+    - Symbol
+    - Courier
+  # [Nature] "Minimum text size: 5 pt", "Maximum text size: 7 pt".
+  size_pt:
+    min: 5
+    max: 7
+  # [Nature] panels "labelled with 8-pt bold, upright (not italic) and lowercase a, b, c".
+  panel_label:
+    size_pt: 8
+    weight: bold
+    italic: false
+    case: lower
+    style: "a"
+
+lines:
+  # [tool] No minimum line weight is stated on the pages checked.
+  min_width_pt: 0.25
+
+raster:
+  # [Nature] "All photographic images must be supplied at a minimum of 300 dpi."
+  # [tool] line_art and combination values; Nature asks for vector artwork instead.
+  min_dpi:
+    photo: 300
+    line_art: 1000
+    combination: 600
+  min_effects_dpi: 600
+
+color:
+  # [Nature] "We recommend supplying your artwork in the RGB colour spectrum"; avoid
+  # "artwork supplied in the CMYK colour space".
+  mode: RGB
+  allow_cmyk: false
+  # [tool] threshold; Nature asks for "An accessible colour palette".
+  min_cvd_delta_e: 5.0
+
+# [Nature] ".pdf or .eps preferred"; "Please limit file sizes to 50 MB where possible".
+formats:
+  preferred:
+    - pdf
+    - eps
+    - ai
+  raster:
+    - tiff
+  max_file_size_mb: 50
+
+# [Nature] "Do not outline text"; "Embed fonts (True Type 2 or 42, do not select TrueType 3)".
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+variants:
+  # [Nature] Extended Data: "Images should be supplied at a maximum resolution of 300 dpi",
+  # "File size should not exceed 10 MB", "Files should be saved in RGB (not CMYK)".
+  extended_data:
+    max_height_mm: 170
+    formats:
+      preferred:
+        - jpg
+        - tiff
+        - pdf
+      raster:
+        - jpg
+        - tiff
+      max_file_size_mb: 10
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: journal }
+  max_height: { source: journal }
+  fonts_allowed: { source: journal }
+  font_size: { source: journal }
+  panel_label: { source: journal }
+  line_width_min: { source: tool }
+  raster_dpi: { source: journal }
+  effects_dpi: { source: tool }
+  color_mode: { source: journal, recommended: true }
+  color_vision: { source: tool }
+  text_outlines: { source: journal }
+  fonts_embedded: { source: journal }

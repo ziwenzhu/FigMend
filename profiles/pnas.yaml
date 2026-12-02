@@ -1,0 +1,110 @@
+# Proceedings of the National Academy of Sciences (PNAS) figure compliance profile
+#
+# Values marked [summary] were taken on 2026-11-24 from a third-party summary of the
+# journal's guidelines (the `pnas-figure-guide` skill by HITS, file dated 2026-11-04), supplied by the
+# project owner. The publisher's own page refuses automated access, so nothing here has been
+# checked against it and `last_verified` stays "unverified". Values marked [tool] are FigMend
+# defaults the summary does not state.
+
+id: pnas
+name: "Proceedings of the National Academy of Sciences (PNAS)"
+source_url: "https://www.pnas.org/author-center/submitting-your-manuscript"
+last_verified: "unverified"
+
+# [summary] 8.7 cm, 11.4 cm, 17.8 cm; maximum height 22.5 cm.
+widths_mm:
+  single: 87
+  one_and_half: 114
+  double: 178
+
+max_height_mm: 225
+
+fonts:
+  # [summary] Arial, Helvetica, Times, Symbol, Mathematical Pi, European Pi.
+  allowed:
+    - Arial
+    - Helvetica
+    - Times
+    - "Times New Roman"
+    - Symbol
+    - "Mathematical Pi"
+    - "European Pi"
+  # [summary] 6-8 pt at final size.
+  size_pt:
+    min: 6
+    max: 8
+  # [summary] italic upper-case letters. [tool] size and weight.
+  panel_label:
+    size_pt: 9
+    weight: bold
+    italic: true
+    case: upper
+    style: "A"
+
+# [tool] no line weight in the summary.
+lines:
+  min_width_pt: 0.5
+
+raster:
+  # [summary] halftones 300 PPI, combination 600-900, line art 1,000 PPI.
+  min_dpi:
+    photo: 300
+    line_art: 1000
+    combination: 600
+  min_effects_dpi: 600
+
+# [summary] RGB only; "CMYK submissions will be returned for correction".
+color:
+  mode: RGB
+  allow_cmyk: false
+  min_cvd_delta_e: 5.0
+
+formats:
+  preferred:
+    - pdf
+    - eps
+    - tiff
+  raster:
+    - tiff
+  max_file_size_mb: 25
+
+# [summary] fonts must be embedded in EPS and PDF. [tool] the other rules.
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+variants:
+  supporting_information:
+    max_height_mm: 225
+    formats:
+      preferred:
+        - pdf
+        - tiff
+        - png
+        - jpg
+      raster:
+        - tiff
+        - png
+        - jpg
+      max_file_size_mb: 20
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: summary }
+  max_height: { source: summary }
+  fonts_allowed: { source: summary }
+  font_size: { source: summary }
+  panel_label: { source: summary }
+  line_width_min: { source: tool }
+  raster_dpi: { source: summary }
+  effects_dpi: { source: tool }
+  color_mode: { source: summary }
+  color_vision: { source: tool }
+  text_outlines: { source: tool }
+  fonts_embedded: { source: summary }

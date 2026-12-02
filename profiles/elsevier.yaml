@@ -1,0 +1,114 @@
+# Elsevier (generic) figure compliance profile
+#
+# Values marked [Elsevier] were read from Elsevier's artwork sizing page (`source_url`) on
+# 2026-11-23. Values marked [tool] are FigMend defaults that page does not state. Individual
+# Elsevier journals can differ: check the journal's own guide for authors.
+#
+# [Elsevier] widths: single column 90 mm, 1.5 column 140 mm, double column 190 mm.
+# [Elsevier] lettering: "a finished, printed size of 7 pt for normal text and no smaller than
+#            6 pt for subscript and superscript characters" (a rule of thumb, not a strict rule).
+# [Elsevier] resolution: "300 DPI for halftone images; 500 DPI for combination art; 1000 DPI
+#            for line art."
+# [tool] maximum height, font families, line weight, file size, panel label style.
+
+id: elsevier
+name: "Elsevier (Generic)"
+source_url: "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing"
+last_verified: "2026-11-23"
+
+widths_mm:
+  single: 90
+  one_and_half: 140
+  double: 190
+
+max_height_mm: 240
+
+fonts:
+  allowed:
+    - Arial
+    - Helvetica
+    - "Times New Roman"
+    - Times
+    - Courier
+    - Symbol
+  size_pt:
+    min: 6
+    max: 8
+  panel_label:
+    size_pt: 8
+    weight: bold
+    case: lower
+    style: "a"
+
+lines:
+  min_width_pt: 0.25
+
+raster:
+  min_dpi:
+    photo: 300
+    line_art: 1000
+    combination: 500
+  min_effects_dpi: 500
+
+color:
+  mode: RGB
+  allow_cmyk: true
+  min_cvd_delta_e: 5.0
+
+formats:
+  preferred:
+    - pdf
+    - eps
+    - ai
+  raster:
+    - tiff
+    - jpg
+  max_file_size_mb: 30
+
+rules:
+  - no_text_outlines
+  - fonts_embedded
+  - no_type3_fonts
+  - colorblind_safe
+  - true_minus_sign
+  - panel_label_sequence
+
+variants:
+  graphical_abstract:
+    widths_mm:
+      single: 133
+      one_and_half: 140
+      double: 190
+    max_height_mm: 120
+    formats:
+      preferred:
+        - pdf
+        - eps
+        - tiff
+      raster:
+        - tiff
+        - png
+      max_file_size_mb: 10
+    rules:
+      - no_text_outlines
+      - fonts_embedded
+      - no_type3_fonts
+      - colorblind_safe
+      - true_minus_sign
+
+# Where each value comes from (journal = the publisher's page, summary = an unchecked
+# third-party summary, tool = a FigMend default) and whether the journal only recommends it.
+# Findings repeat this, and a recommended value gives a warning instead of a failure.
+value_notes:
+  widths: { source: journal }
+  max_height: { source: tool }
+  fonts_allowed: { source: tool }
+  font_size: { source: journal }
+  panel_label: { source: tool }
+  line_width_min: { source: tool }
+  raster_dpi: { source: journal }
+  effects_dpi: { source: tool }
+  color_mode: { source: tool }
+  color_vision: { source: tool }
+  text_outlines: { source: tool }
+  fonts_embedded: { source: tool }

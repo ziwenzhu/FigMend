@@ -1,0 +1,22 @@
+[package]
+name = "figmend-rules"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Declarative journal profiles (serde-saphyr + schemars) and scientific figure compliance rules (CVD CIEDE2000, micro-typography, Symbol/tofu, layout)"
+
+[lints]
+workspace = true
+
+[dependencies]
+ahash.workspace = true
+blake3.workspace = true
+figmend-model.workspace = true
+palette.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

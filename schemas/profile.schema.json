@@ -1,0 +1,635 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RawProfile",
+  "description": "Stage-1 deserializable YAML profile (`profiles/*.yaml`) supporting `extends:` inheritance and partial `variants:` overrides. `schemas/profile.schema.json` is derived directly from this type.",
+  "type": "object",
+  "required": [
+    "id",
+    "name"
+  ],
+  "properties": {
+    "color": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawColorSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "extends": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fonts": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawFontsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "formats": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawFormatsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "last_verified": {
+      "description": "ISO-8601 date (`\"YYYY-MM-DD\"`) when guidelines were last verified.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lines": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawLinesSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "max_height_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "name": {
+      "type": "string"
+    },
+    "raster": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawRasterSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rules": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/definitions/RuleToggle"
+      }
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value_notes": {
+      "description": "Source of each value (journal, summary or tool default) and whether it is only a recommendation. Shown in findings.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/ValueNote"
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/RawProfileOverrides"
+      }
+    },
+    "widths_mm": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/RawWidthsMm"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "GrayFillLimits": {
+      "description": "Limits on grey fills, in percent black (0 = white, 100 = black).",
+      "type": "object",
+      "required": [
+        "darkest_pct",
+        "lightest_pct",
+        "min_difference_pct"
+      ],
+      "properties": {
+        "darkest_pct": {
+          "type": "number",
+          "format": "double"
+        },
+        "lightest_pct": {
+          "type": "number",
+          "format": "double"
+        },
+        "min_difference_pct": {
+          "description": "Smallest difference two distinct grey fills may have.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PanelLabelCase": {
+      "description": "Panel label letter case in journal guidelines.",
+      "type": "string",
+      "enum": [
+        "lower",
+        "upper"
+      ]
+    },
+    "PanelLabelWeight": {
+      "description": "Panel label font weight in journal guidelines.",
+      "type": "string",
+      "enum": [
+        "bold",
+        "normal"
+      ]
+    },
+    "ProfileColorMode": {
+      "description": "Primary color space required by a journal profile.",
+      "type": "string",
+      "enum": [
+        "RGB",
+        "CMYK"
+      ]
+    },
+    "RawColorSpec": {
+      "description": "Partial color-space and color-vision-deficiency contrast specification.",
+      "type": "object",
+      "properties": {
+        "allow_cmyk": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "gray_fills": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GrayFillLimits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_cvd_delta_e": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ProfileColorMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawFontSizeRange": {
+      "description": "Partial body/axis/tick font size range in points.",
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawFontsSpec": {
+      "description": "Partial typography specification.",
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "panel_label": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawPanelLabelSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size_pt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawFontSizeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawFormatsSpec": {
+      "description": "Partial submission file-format and upload size specification.",
+      "type": "object",
+      "properties": {
+        "max_file_size_mb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "preferred": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "raster": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "refused": {
+          "description": "File formats the journal refuses (for example `jpg`).",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawLinesSpec": {
+      "description": "Partial stroke/line specification.",
+      "type": "object",
+      "properties": {
+        "max_width_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min_width_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawMinDpiSpec": {
+      "description": "Partial minimum raster resolution thresholds by image category.",
+      "type": "object",
+      "properties": {
+        "combination": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "line_art": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "photo": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawPanelLabelSpec": {
+      "description": "Partial subfigure panel-label specification (`a`, `A`, `(a)`).",
+      "type": "object",
+      "properties": {
+        "case": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PanelLabelCase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "italic": {
+          "description": "`true` when the journal asks for italic labels, `false` for upright ones. Leave out when the journal does not say; the slant is then not checked.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "size_pt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PanelLabelWeight"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawProfileOverrides": {
+      "description": "Partial overrides inside a profile's `variants:` map (e.g., `extended_data`, `graphical_abstract`).",
+      "type": "object",
+      "properties": {
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawColorSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fonts": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawFontsSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formats": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawFormatsSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawLinesSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_height_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "raster": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawRasterSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rules": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/RuleToggle"
+          }
+        },
+        "value_notes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/ValueNote"
+          }
+        },
+        "widths_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawWidthsMm"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawRasterSpec": {
+      "description": "Partial raster & live-effects resolution specification.",
+      "type": "object",
+      "properties": {
+        "max_dpi": {
+          "description": "Resolution above which the journal resamples or refuses images (optional).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min_dpi": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RawMinDpiSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_effects_dpi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RawWidthsMm": {
+      "description": "Partial column-width overrides in millimeters.",
+      "type": "object",
+      "properties": {
+        "allow_narrower": {
+          "description": "Set when the journal lets simple figures be narrower than a column: a width below the target column is then acceptable, a width above it is not.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "any_width_in_range": {
+          "description": "Set when the journal gives a range of acceptable widths rather than fixed column widths: any width from `single` to `double` is then acceptable.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "double": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "one_and_half": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "single": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuleToggle": {
+      "description": "Named boolean compliance rules toggled in a journal profile's `rules:` list.",
+      "type": "string",
+      "enum": [
+        "no_text_outlines",
+        "fonts_embedded",
+        "no_type3_fonts",
+        "colorblind_safe",
+        "true_minus_sign",
+        "panel_label_sequence"
+      ]
+    },
+    "ValueNote": {
+      "description": "What is known about one profile value: its source, and whether the journal only recommends it (a recommended value gives a warning, never a failure).",
+      "type": "object",
+      "properties": {
+        "recommended": {
+          "default": false,
+          "type": "boolean"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ValueSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ValueSource": {
+      "description": "Where a profile value comes from.",
+      "oneOf": [
+        {
+          "description": "Read from the publisher's own guidelines.",
+          "type": "string",
+          "enum": [
+            "journal"
+          ]
+        },
+        {
+          "description": "Taken from a third-party summary of the guidelines; not checked against the publisher.",
+          "type": "string",
+          "enum": [
+            "summary"
+          ]
+        },
+        {
+          "description": "A FigMend default; the journal does not state it.",
+          "type": "string",
+          "enum": [
+            "tool"
+          ]
+        }
+      ]
+    }
+  }
+}
