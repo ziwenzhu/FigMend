@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/speed-concept-art.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="820">
+  <img src="docs/images/banner.png" alt="Figures on a conveyor belt pass through a FigMend machine and come out fixed" width="720">
 </p>
 
 <img src="docs/images/logo-512.png" alt="FigMend icon: three glass bars joined by a stitched line" width="110" align="left" hspace="12">
@@ -39,7 +39,7 @@ Then ask it things like *"Check Fig1.ai for Nature"* or *"Fix my figure for Cell
 FigMend checks Adobe Illustrator (`.ai`) and PDF figures against journal specifications: text that prints too small after a figure is reduced to column width, hairline strokes, stretched plots, legacy `Symbol`-font units (`10 mM` vs `10 μM`), Type 3 fonts, low-resolution images and colours that are hard to tell apart with a colour-vision deficiency. It fixes what it safely can on a copy, through **Adobe Illustrator**, through **VectorCraft** (no Adobe licence needed), or with its own PDF engine, and never writes over the original.
 
 <p align="center">
-  <img src="docs/images/before-after-hero.png" alt="A figure before FigMend (thick red and light-green lines) and after (thinner, colorblind-safe purple and teal lines, with DPI, fonts, colorblind-safe and line-width checks passed)" width="820">
+  <img src="docs/images/before-after-hero.png" alt="A figure before FigMend (thick red and light-green lines) and after (thinner, colorblind-safe purple and teal lines, with DPI, fonts, colorblind-safe and line-width checks passed)" width="720">
 </p>
 
 ## Contents
